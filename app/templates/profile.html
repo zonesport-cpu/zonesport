@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Mi perfil · Zonesport{% endblock %}
+{% block content %}
+<section class="form-card profile-card">
+  <p class="eyebrow">TU CUENTA</p>
+  <h1>Mi perfil</h1>
+  <p>Actualiza el nombre y el correo asociados a tu cuenta.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nombre de usuario<input name="username" maxlength="30" value="{{ user.username }}" autocomplete="username" required></label>
+    <label>Correo electrónico<input name="email" type="email" maxlength="254" value="{{ user.email }}" autocomplete="email" required></label>
+    <button class="button" type="submit">Guardar cambios</button>
+  </form>
+  <p class="form-foot"><a href="{{ url_for('auth.request_password_reset') }}">Cambiar contraseña</a></p>
+  <p class="form-foot"><a href="{{ url_for('main.dashboard') }}">← Volver a mis reservas</a></p>
+</section>
+{% endblock %}

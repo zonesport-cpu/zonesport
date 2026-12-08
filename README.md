@@ -1,0 +1,65 @@
+# Zonesport
+
+Zonesport es una aplicación web para descubrir espacios deportivos de Valdivia, consultar horarios y reservar o cancelar bloques. Usa Flask y MongoDB Atlas como única base de datos de la aplicación.
+
+## Tecnologías
+
+- Python y Flask para rutas, sesiones y lógica de negocio.
+- HTML, CSS y JavaScript para la interfaz adaptable.
+- MongoDB Atlas y PyMongo para cuentas, roles, instalaciones, reservas, bloqueos, recuperación y auditoría.
+- Flask-WTF para CSRF, Flask-Limiter para límites de intentos y Waitress para servir la aplicación detrás de un hosting.
+
+## Funciones
+
+- Registro, inicio y cierre de sesión; perfiles y panel de reservas.
+- Contraseñas almacenadas como hashes, nunca en texto directo.
+- Recuperación mediante enlace de un solo uso, con vencimiento de 30 minutos.
+- Catálogo de instalaciones; cada instalación tiene ubicación, horario y duración de bloque.
+- Disponibilidad por fecha, feriados de Chile y Los Ríos, cierres manuales y mantenciones.
+- Reservas, comprobante y cancelación hasta dos horas antes del inicio.
+- Pausa operativa interna de 15 minutos entre reservas.
+- Panel administrador para cuentas, instalaciones, calendario y reservas.
+- Directorio informativo de gimnasios y lugares para caminar en Valdivia.
+- Ruta `/health` para comprobar Atlas.
+
+## Seguridad
+
+- Protección CSRF en formularios.
+- Límite de intentos para registro, acceso y recuperación.
+- Cookies `HttpOnly` y `SameSite=Lax`; `COOKIE_SECURE=true` cuando el hosting use HTTPS.
+- Roles de cliente y administración consultados desde la base en cada solicitud protegida.
+- Los registros nuevos reciben únicamente el rol de cliente. El comando `bootstrap-admin` permite configurar una sola cuenta administradora y rechaza promover otra cuenta cuando ya existe una.
+- Cadenas de consultas construidas con filtros PyMongo; validación de entradas en servidor.
+- Índices únicos para correo, usuario, instalaciones, identificadores y bloques horarios.
+- Las reservas se crean mediante una transacción de MongoDB Atlas y bloqueos únicos por cada intervalo de 15 minutos, para evitar dobles reservas concurrentes.
+- Tokens de recuperación guardados como hash; nunca se guarda el enlace en claro.
+- URI, clave de sesión y credenciales SMTP se mantienen en `.env` local o en variables privadas del hosting. No se sube `.env` al repositorio.
+- La auditoría de acciones se almacena en `audit_events` y su fallo no revierte una acción ya confirmada.
+
+El limitador usa memoria local por defecto. Para publicar varias instancias, configura un Redis compartido mediante `RATELIMIT_STORAGE_URI`.
+
+## Configuración local
+
+1. Instala Python 3.11 o posterior y crea/activa un entorno virtual.
+2. Instala dependencias: `pip install -r requirements.txt`.
+3. Copia `.env.example` como `.env` y configura `MONGO_URI`, `MONGO_DB` y una `SECRET_KEY` privada de al menos 32 caracteres.
+4. En MongoDB Atlas, crea un usuario de base de datos con permisos de lectura y escritura solo en `zonesport`, y agrega la IP de salida del equipo a la lista de acceso.
+5. Inicializa índices y el catálogo inicial con `python init_db.py`. El catálogo se carga solo si no hay instalaciones; el script no borra colecciones ni cuentas.
+6. Inicia la aplicación local con `python run.py` y abre `http://127.0.0.1:5000`.
+7. Registra una cuenta. Para convertirla en administradora, desde esta carpeta ejecuta `python -m flask --app run.py bootstrap-admin TU_CORREO`. El comando pedirá la contraseña actual de esa cuenta antes de asignarle el rol.
+
+La aplicación utiliza exclusivamente Atlas para guardar sus datos. `127.0.0.1` en el paso 6 es solo la dirección local del sitio durante el desarrollo; no es la conexión a la base de datos.
+
+## Publicación en internet
+
+El proyecto incluye `render.yaml` para preparar un despliegue inicial gratuito en Render. Conecta el repositorio desde el panel de Render y crea el servicio como Blueprint. Añade `MONGO_URI` usando el URI privado de Atlas. Render generará `SECRET_KEY` y proporcionará una URL HTTPS pública; para un dominio personalizado configura `PUBLIC_BASE_URL`.
+
+La recuperación de contraseña requiere un proveedor de correo configurado. El plan gratuito de Render bloquea SMTP; habrá que elegir un proveedor de correo compatible con HTTPS o usar un hosting que permita SMTP antes de ofrecer recuperación por correo en producción. No expongas Atlas a `0.0.0.0/0` como solución permanente y no publiques claves en el código. Para Atlas, permite las IP de salida que Render muestra para la región elegida.
+
+El plan gratuito de Render puede suspender la aplicación cuando queda inactiva, por lo que la primera visita después de una pausa puede tardar en cargar. El proyecto aún no está publicado hasta conectar el repositorio y completar las variables privadas del servicio.
+
+El servidor integrado de `python run.py` es solo para desarrollo. En hosting utiliza un servicio WSGI como Waitress (`python wsgi.py`) o el comando indicado por el proveedor.
+
+## Modelo de datos MongoDB
+
+La estructura y los índices se describen en [`database/mongodb_model.md`](database/mongodb_model.md). El catálogo inicial incluye once espacios de Valdivia. Gimnasios y senderos son directorios informativos: no se reservan desde Zonesport.

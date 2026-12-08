@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Crear cuenta · Zonesport{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block site_header %}{% endblock %}{% block site_footer %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='auth.css', v='20261202-1') }}">{% endblock %}
+{% block content %}
+<section class="auth-screen auth-register">
+<div class="auth-story auth-story-athlete"><img src="{{ url_for('static', filename='images/atleta-zonesport.jpg') }}" alt="Atleta entrenando en un gimnasio" fetchpriority="high"><div class="auth-story-shade"></div>
+<div class="auth-story-copy"><span class="auth-pill"><i></i> TU ESPACIO DEPORTIVO</span><h2>Comienza tu<br>experiencia<br>deportiva <em>hoy.</em></h2><div class="auth-story-rule"></div><p>Crea una cuenta gratis, encuentra instalaciones deportivas y reserva en segundos.</p><a class="auth-hero-link" href="{{ url_for('main.index') }}#instalaciones">Explorar instalaciones <span aria-hidden="true">↗</span></a></div></div>
+<div class="auth-panel-wrap"><a class="auth-top-link" href="{{ url_for('auth.login') }}">¿Ya tienes cuenta? <strong>Inicia sesión</strong></a>
+<div class="auth-card auth-card-register"><a class="auth-brand" href="{{ url_for('main.index') }}"><span class="auth-brand-mark">Z</span><span>Zone<strong>sport</strong></span></a>
+<p class="auth-eyebrow">ÚNETE A ZONESPORT</p><h1>Crear cuenta</h1><p class="auth-subtitle">Encuentra tu próximo lugar para jugar</p>
+<form method="post" class="auth-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Nombre de usuario<input name="username" placeholder="Elige un nombre" required maxlength="30" autocomplete="username"></label>
+<label>Correo electrónico<input name="email" type="email" placeholder="correo@ejemplo.com" required autocomplete="email"></label>
+<label>Contraseña<input name="password" type="password" placeholder="Mínimo 10 caracteres" required minlength="10" autocomplete="new-password"><small>Usa al menos 10 caracteres.</small></label>
+<button class="auth-submit" type="submit">Crear cuenta <span aria-hidden="true">→</span></button></form>
+<p class="auth-switch auth-mobile-switch">¿Ya tienes una cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p></div></div>
+</section>{% endblock %}

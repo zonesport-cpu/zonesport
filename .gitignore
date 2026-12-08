@@ -1,0 +1,23 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Entornos, cachés y archivos generados
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+instance/
+
+# Dependencias y archivos del sistema
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Respaldos y paquetes locales
+*_respaldo*/
+backup/
+backups/
+*.zip

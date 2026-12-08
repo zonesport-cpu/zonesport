@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión · Zonesport{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block site_header %}{% endblock %}{% block site_footer %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='auth.css', v='20261202-1') }}">{% endblock %}
+{% block content %}
+<section class="auth-screen auth-login">
+<div class="auth-panel-wrap"><div class="auth-card">
+<a class="auth-brand" href="{{ url_for('main.index') }}"><span class="auth-brand-mark">Z</span><span>Zone<strong>sport</strong></span></a>
+<p class="auth-eyebrow">BIENVENIDO DE VUELTA</p><h1>Iniciar sesión</h1><p class="auth-subtitle">Bienvenido nuevamente</p>
+<form method="post" class="auth-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Correo electrónico<input name="email" type="email" placeholder="correo@ejemplo.com" required autocomplete="email"></label>
+<label>Contraseña<input name="password" type="password" placeholder="••••••••" required autocomplete="current-password"></label>
+<div class="auth-under-link"><a href="{{ url_for('auth.request_password_reset') }}">¿Olvidaste tu contraseña?</a></div>
+<button class="auth-submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button></form>
+<p class="auth-switch">¿No tienes una cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a></p>
+<a class="auth-help" href="{{ url_for('main.index') }}#instalaciones">ⓘ &nbsp;Conoce las instalaciones</a>
+</div></div>
+<div class="auth-story auth-story-court"><img src="{{ url_for('static', filename='images/coliseo-valdivia.png') }}" alt="Interior de un recinto deportivo de Valdivia" fetchpriority="high"><div class="auth-story-shade"></div>
+<div class="auth-story-copy"><span class="auth-pill"><i></i> BIENVENIDO A ZONESPORT</span><h2>Tu próximo<br>entrenamiento<br>comienza <em>aquí.</em></h2><div class="auth-story-rule"></div><p>Descubre instalaciones deportivas, revisa horarios y organiza tu próximo partido en Valdivia.</p>
+<div class="auth-benefits"><div><b>▦</b><span><strong>Reserva</strong><small>Agenda en pocos pasos</small></span></div><div><b>⌖</b><span><strong>Instalaciones</strong><small>Espacios de la zona</small></span></div><div><b>◆</b><span><strong>Confianza</strong><small>Tu cuenta protegida</small></span></div></div></div></div>
+</section>{% endblock %}

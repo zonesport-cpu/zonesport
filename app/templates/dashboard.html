@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Mis reservas · Zonesport{% endblock %}
+{% block content %}
+<section class="customer-dashboard">
+  <div class="customer-heading"><div><p class="eyebrow">TU ESPACIO ZONESPORT</p><h1>Hola, {{ session.get('username') }}</h1><p class="lead">Aquí tienes tus encuentros y comprobantes.</p></div><a class="button" href="{{ url_for('main.index') }}#instalaciones">Buscar recinto <span aria-hidden="true">↗</span></a></div>
+  {% if reservations %}
+  <div class="customer-reservations">
+    {% for r in reservations %}
+    <article class="reservation-card">
+      <div class="reservation-card-top"><span class="eyebrow">{{ r.sport }}</span><span class="reservation-status {{ 'confirmed' if r.status == 'confirmed' else 'cancelled' }}">{{ 'Confirmada' if r.status == 'confirmed' else 'Cancelada' }}</span></div>
+      <h2>{{ r.facility_name }}</h2>
+      <p class="reservation-when"><span aria-hidden="true">◷</span>{{ r.starts_at.strftime('%d/%m/%Y · %H:%M') }}–{{ r.ends_at.strftime('%H:%M') }}</p>
+      <p class="facility-location">⌖ {{ r.facility_location or 'Valdivia, Región de Los Ríos' }}</p>
+      <div class="reservation-card-actions"><a class="text-link" href="{{ url_for('main.reservation_receipt',reservation_id=r.id) }}">Ver comprobante <span aria-hidden="true">→</span></a>
+        {% if r.status == 'confirmed' and r.starts_at > cancellation_cutoff %}<form method="post" action="{{ url_for('main.cancel',reservation_id=r.id) }}" data-confirm="¿Cancelar esta reserva? Puedes cancelar hasta 2 horas antes del inicio."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Cancelar</button></form>{% elif r.status == 'confirmed' %}<span class="cancel-note">La cancelación cierra 2 horas antes</span>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty customer-empty"><span class="empty-icon" aria-hidden="true">⌖</span><h2>Tu próximo encuentro puede empezar aquí</h2><p>Aún no tienes reservas. Explora los espacios deportivos de Valdivia y elige un horario.</p><a class="button" href="{{ url_for('main.index') }}#instalaciones">Ver instalaciones</a></div>
+  {% endif %}
+</section>
+<script src="{{ url_for('static',filename='admin.js',v='20261202-1') }}" defer></script>
+{% endblock %}

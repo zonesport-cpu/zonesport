@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101816">
+<meta name="description" content="Reserva canchas, descubre gimnasios y encuentra lugares para caminar en Valdivia con Zonesport.">
+<meta property="og:title" content="{% block social_title %}Zonesport · Deportes en Valdivia{% endblock %}">
+<meta property="og:description" content="{% block social_description %}Encuentra instalaciones deportivas en Valdivia, revisa horarios y organiza tu próximo encuentro.{% endblock %}">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<title>{% block title %}Zonesport{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css', v='20261208-4') }}">
+{% block extra_css %}{% endblock %}</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+{% block site_header %}
+<header class="site-header">
+<a class="brand" href="{{ url_for('main.index') }}" aria-label="Zonesport, inicio"><span class="brand-word">Zone<span>sport</span></span></a>
+<nav aria-label="Navegación principal"><a href="{{ url_for('main.index') }}#instalaciones">Canchas</a><a href="{{ url_for('main.index') }}#gimnasios">Gimnasios</a><a href="{{ url_for('main.index') }}#explora">Caminatas</a>
+{% if session.get('user_id') %}<a href="{{ url_for('main.dashboard') }}">Mis reservas</a><a href="{{ url_for('main.profile') }}">Mi perfil</a>{% if session.get('is_admin') %}<a href="{{ url_for('main.admin_dashboard') }}">Administración</a>{% endif %}<form class="nav-logout" method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Salir</button></form>
+{% else %}<a href="{{ url_for('auth.login') }}">Ingresar</a><a class="nav-cta" href="{{ url_for('auth.register') }}">Crear cuenta <span aria-hidden="true">↗</span></a>{% endif %}</nav>
+</header>{% endblock %}
+<main id="contenido">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+{% block site_footer %}<footer class="site-footer"><a class="footer-brand" href="{{ url_for('main.index') }}">Zonesport</a><span>Encuentra tu espacio para jugar · Valdivia, Chile</span></footer>{% endblock %}
+</body></html>

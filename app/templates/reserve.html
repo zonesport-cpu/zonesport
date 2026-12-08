@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Reservar {{ facility.name }} · Zonesport{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='landing.css',v='20261203-1') }}">{% endblock %}
+{% block content %}
+<section class="booking-page" aria-labelledby="booking-title">
+  <a class="booking-back" href="{{ url_for('main.index') }}#instalaciones">← Volver a instalaciones</a>
+  <div class="booking-title-row"><div><p class="eyebrow">{{ facility.sport }} · VALDIVIA</p><h1 id="booking-title">Reserva tu espacio.</h1><p class="booking-intro">{{ facility.name }}{% if facility.location %} · {{ facility.location }}{% endif %}</p></div><span class="booking-duration">Bloques de {{ facility.slot_minutes }} min</span></div>
+
+  <form method="post" id="booking-form" data-availability-url="{{ availability_url }}" data-holidays-url="{{ holidays_url }}" data-facility-name="{{ facility.name }}" data-facility-sport="{{ facility.sport }}" data-facility-location="{{ facility.location or 'Valdivia, Región de Los Ríos' }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="starts_at" id="booking-starts-at" required>
+    <div class="booking-layout">
+      <div class="booking-main">
+        <ol class="booking-steps" aria-label="Pasos para reservar"><li class="is-current"><span>1</span><strong>Fecha</strong></li><li><span>2</span><strong>Horario</strong></li><li><span>3</span><strong>Confirmación</strong></li></ol>
+        <div class="calendar-panel booking-calendar-panel">
+          <div class="calendar-heading"><button type="button" id="calendar-prev" aria-label="Mes anterior">‹</button><h2 id="calendar-month"></h2><button type="button" id="calendar-next" aria-label="Mes siguiente">›</button></div>
+          <div class="calendar-grid" id="calendar-weekdays" aria-hidden="true"></div>
+          <div class="calendar-grid" id="calendar-days" aria-label="Días del mes"></div>
+          <p class="calendar-legend"><span class="legend-dot"></span> Disponible <span class="legend-dot legend-blocked"></span> Feriado o cerrado</p>
+        </div>
+        <div class="booking-time-section" id="disponibilidad"><div class="booking-time-heading"><p class="eyebrow">DISPONIBILIDAD</p><h2>Elige un horario</h2></div><div id="calendar-message" class="calendar-message" aria-live="polite">Selecciona primero un día disponible.</div><div id="available-times" class="available-times" aria-label="Horarios y estado de disponibilidad"></div></div>
+      </div>
+
+      <aside class="booking-summary" aria-label="Resumen de la reserva">
+        <p class="eyebrow">RESUMEN</p><h2>Tu reserva</h2>
+        <div class="summary-venue"><span class="summary-sport">{{ facility.sport }}</span><strong>{{ facility.name }}</strong><span>{{ facility.location or 'Valdivia, Región de Los Ríos' }}</span></div>
+        <div class="summary-detail"><span>Fecha</span><strong id="summary-date">Selecciona un día</strong></div>
+        <div class="summary-detail"><span>Horario</span><strong id="summary-time">Selecciona un bloque</strong></div>
+        <div class="summary-assurance"><span aria-hidden="true">✓</span><p>La disponibilidad se confirma al guardar. Si otra persona toma el bloque primero, podrás elegir otro horario.</p></div>
+        <button class="button booking-submit" id="booking-submit" type="submit" disabled>Confirmar reserva <span aria-hidden="true">→</span></button>
+        <p class="summary-footnote">No se permiten reservas en días pasados, feriados o fechas cerradas.</p>
+      </aside>
+    </div>
+  </form>
+</section>
+<script src="{{ url_for('static',filename='calendar.js',v='20261203-1') }}" defer></script>
+{% endblock %}

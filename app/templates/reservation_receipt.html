@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Comprobante de reserva · Zonesport{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='landing.css',v='20261202-1') }}">{% endblock %}
+{% block content %}
+<section class="receipt-page">
+  <div class="receipt-card">
+    <div class="receipt-success"><span aria-hidden="true">✓</span><div><p class="eyebrow">RESERVA {{ 'CONFIRMADA' if reservation.status == 'confirmed' else 'CANCELADA' }}</p><h1>Tu encuentro ya tiene lugar.</h1></div></div>
+    <div class="receipt-code"><span>CÓDIGO DE RESERVA</span><strong>ZS-{{ '%06d'|format(reservation.id) }}</strong></div>
+    <div class="receipt-details"><div><span>Instalación</span><strong>{{ reservation.facility_name }}</strong></div><div><span>Deporte</span><strong>{{ reservation.sport }}</strong></div><div><span>Fecha</span><strong>{{ reservation.starts_at.strftime('%d/%m/%Y') }}</strong></div><div><span>Horario</span><strong>{{ reservation.starts_at.strftime('%H:%M') }}–{{ reservation.ends_at.strftime('%H:%M') }}</strong></div><div class="receipt-location"><span>Ubicación</span><strong>{{ reservation.location or 'Valdivia, Región de Los Ríos' }}</strong></div></div>
+    <p class="receipt-share-text">Guarda o comparte este resumen para tener los detalles a mano.</p>
+    <div class="receipt-actions"><button class="button" id="copy-receipt" type="button" data-copy="Zonesport · Reserva ZS-{{ '%06d'|format(reservation.id) }} · {{ reservation.facility_name }} · {{ reservation.starts_at.strftime('%d/%m/%Y') }} de {{ reservation.starts_at.strftime('%H:%M') }} a {{ reservation.ends_at.strftime('%H:%M') }} · {{ reservation.location or 'Valdivia' }}">Copiar detalles</button><a class="receipt-back" href="{{ url_for('main.dashboard') }}">Ir a mis reservas →</a></div>
+    <p class="receipt-copy-message" id="copy-message" aria-live="polite"></p>
+  </div>
+</section>
+<script src="{{ url_for('static',filename='receipt.js',v='20261202-1') }}" defer></script>
+{% endblock %}

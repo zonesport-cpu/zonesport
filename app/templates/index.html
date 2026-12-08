@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
+{% block social_title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
+{% block social_description %}Encuentra canchas para reservar, gimnasios para entrenar y rutas para caminar en Valdivia.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261203-2') }}">{% endblock %}
+{% block content %}
+<section class="landing-hero" aria-labelledby="hero-title">
+  <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+  <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+  <div class="landing-hero-copy">
+    <p class="hero-kicker"><span></span> DEPORTE LOCAL · VALDIVIA</p>
+    <h1 id="hero-title">Encuentra tu<br>próxima forma<br>de <em>moverte.</em></h1>
+    <p class="landing-lead">Reserva una cancha, descubre dónde entrenar o encuentra un lugar para caminar y disfrutar Valdivia.</p>
+    <div class="hero-actions">
+      <a class="button hero-primary" href="#actividades">Explorar Zonesport <span aria-hidden="true">↗</span></a>
+      {% if not session.get('user_id') %}<a class="hero-secondary-link" href="{{ url_for('auth.register') }}">Crear una cuenta <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+    <div class="hero-proof" aria-label="Cómo funciona Zonesport">
+      <div><span class="proof-number">01</span><span>Elige una actividad</span></div>
+      <i aria-hidden="true"></i>
+      <div><span class="proof-number">02</span><span>Revisa horarios</span></div>
+      <i aria-hidden="true"></i>
+      <div><span class="proof-number">03</span><span>Reserva o explora</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img class="hero-photo" src="{{ url_for('static', filename='images/coliseo-valdivia.png') }}" alt="Vista interior de un gimnasio deportivo de Valdivia" fetchpriority="high">
+    <div class="visual-photo-shade" aria-hidden="true"></div>
+    <div class="visual-caption"><span class="caption-mark">Z</span><span><strong>Deporte en Valdivia</strong><small>Juega · Entrena · Explora</small></span></div>
+    <div class="visual-coordinate" aria-hidden="true">VALDIVIA&nbsp; · &nbsp;LOS RÍOS</div>
+  </div>
+</section>
+
+<section class="landing-intro" aria-label="Beneficios de Zonesport">
+  <div class="intro-label"><span class="intro-dot"></span> MUÉVETE A TU MANERA</div>
+  <div class="intro-item"><span class="intro-icon" aria-hidden="true">⌖</span><span><strong>Lugares locales</strong><small>Ideas cerca de ti</small></span></div>
+  <div class="intro-item"><span class="intro-icon" aria-hidden="true">◷</span><span><strong>Información útil</strong><small>Horarios y accesos</small></span></div>
+  <div class="intro-item"><span class="intro-icon" aria-hidden="true">✓</span><span><strong>Una sola guía</strong><small>Jugar, entrenar o pasear</small></span></div>
+</section>
+
+<section class="activity-overview" id="actividades" aria-labelledby="activities-title">
+  <div class="activity-overview-heading"><p class="section-kicker">TU CIUDAD, EN MOVIMIENTO</p><h2 id="activities-title">¿Qué te gustaría hacer?</h2><p>Encuentra una opción para hoy y arma tu próximo plan en Valdivia.</p></div>
+  <div class="activity-cards">
+    <a class="activity-card activity-court" href="#instalaciones">
+      <img src="{{ url_for('static', filename='images/coliseo-valdivia.png') }}" alt="" loading="lazy">
+      <span class="activity-card-shade" aria-hidden="true"></span>
+      <span class="activity-card-content"><span class="activity-eyebrow">RESERVA TU HORA</span><strong>Juega en una cancha</strong><small>Fútbol, tenis y más espacios deportivos.</small><span class="activity-card-link">Ver canchas <b aria-hidden="true">↗</b></span></span>
+    </a>
+    <a class="activity-card activity-gym" href="#gimnasios">
+      <img src="{{ url_for('static', filename='images/atleta-zonesport.jpg') }}" alt="" loading="lazy">
+      <span class="activity-card-shade" aria-hidden="true"></span>
+      <span class="activity-card-content"><span class="activity-eyebrow">ENTRENA A TU RITMO</span><strong>Encuentra tu gimnasio</strong><small>Pesas, fuerza, salas fitness y clases.</small><span class="activity-card-link">Ver gimnasios <b aria-hidden="true">↗</b></span></span>
+    </a>
+    <a class="activity-card activity-trail" href="#explora">
+      <span class="trail-art" aria-hidden="true"><span class="trail-sun"></span><span class="trail-mountain trail-mountain-back"></span><span class="trail-mountain trail-mountain-front"></span><span class="trail-path"></span><span class="trail-tree trail-tree-one"></span><span class="trail-tree trail-tree-two"></span></span>
+      <span class="activity-card-shade" aria-hidden="true"></span>
+      <span class="activity-card-content"><span class="activity-eyebrow">AIRE LIBRE · VALDIVIA</span><strong>Sal a explorar</strong><small>Parques, senderos y paseos naturales.</small><span class="activity-card-link">Ver lugares <b aria-hidden="true">↗</b></span></span>
+    </a>
+  </div>
+</section>
+
+<section class="athlete-feature" aria-labelledby="athlete-title">
+  <div class="athlete-feature-photo">
+    <img src="{{ url_for('static', filename='images/atleta-zonesport.jpg') }}" alt="Atleta entrenando con cadenas en un gimnasio" loading="lazy">
+    <span class="athlete-photo-tag">ACTITUD DEPORTIVA</span>
+  </div>
+  <div class="athlete-feature-copy">
+    <p class="section-kicker">MÁS QUE UNA CANCHA</p>
+    <h2 id="athlete-title">La motivación<br>empieza con un plan.</h2>
+    <p>Encuentra dónde entrenar, organiza tu próximo partido y reserva un espacio deportivo en Valdivia.</p>
+    <a class="button hero-primary" href="#instalaciones">Encuentra tu espacio <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="venues-section" id="instalaciones" aria-labelledby="venues-title">
+  <div class="venues-heading">
+    <div>
+      <p class="section-kicker">ENCUENTRA TU LUGAR</p>
+      <h2 id="venues-title">Espacios para jugar.</h2>
+      <p class="venues-subtitle">Explora las instalaciones deportivas disponibles en Valdivia.</p>
+    </div>
+    {% if facilities %}<span class="venue-count"><strong>{{ facilities|length }}</strong> espacios</span>{% endif %}
+  </div>
+
+  {% if facilities %}
+  <div class="venue-tools">
+    <label class="venue-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar instalación</span><input id="venue-search" type="search" placeholder="Busca por nombre, deporte o sector" autocomplete="off"><kbd>/</kbd></label>
+    <div class="venue-filters" role="group" aria-label="Filtrar por deporte">
+      <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+      {% set sports = namespace(values=[]) %}
+      {% for f in facilities %}
+        {% if f.sport and f.sport not in sports.values %}
+          {% set _ = sports.values.append(f.sport) %}
+          <button class="filter-chip" type="button" data-filter="{{ f.sport|lower }}" aria-pressed="false">{{ f.sport }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="venue-grid" id="venue-grid">
+    {% for f in facilities %}
+    <article class="venue-card" data-sport="{{ f.sport|lower }}" data-search="{{ (f.name ~ ' ' ~ f.sport ~ ' ' ~ (f.location or '') ~ ' ' ~ (f.description or ''))|lower }}">
+      <div class="venue-card-art art-{{ loop.index0 % 4 }} {{ 'has-photo' if f.image_url else '' }}" aria-hidden="true">
+        {% if f.image_url %}<img src="{{ f.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+        <span class="venue-art-sport">{{ f.sport }}</span>
+        <span class="venue-art-lines"></span>
+        <span class="venue-art-symbol">{{ '◉' if loop.index0 % 3 == 0 else ('⌁' if loop.index0 % 3 == 1 else '✳') }}</span>
+        <span class="venue-art-index">{{ '%02d'|format(loop.index) }}</span>
+      </div>
+      <div class="venue-card-content">
+        <div class="venue-card-meta"><span>{{ f.sport }}</span><span class="venue-pin" aria-hidden="true">⌖</span></div>
+        <h3>{{ f.name }}</h3>
+        <p class="venue-description">{{ f.description or 'Espacio deportivo en Valdivia.' }}</p>
+        <p class="venue-location">{{ f.location or 'Valdivia, Región de Los Ríos' }}</p>
+        <a class="venue-link" href="{{ url_for('main.reserve',facility_id=f.id) }}">Ver horarios <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="venue-no-results" id="venue-no-results" hidden>No encontramos instalaciones con esos criterios. Prueba otro nombre o deporte.</p>
+  {% else %}
+  <div class="venue-empty"><span aria-hidden="true">⌖</span><h3>Pronto habrá espacios disponibles</h3><p>Vuelve a revisar más adelante.</p></div>
+  {% endif %}
+</section>
+
+<section class="directory-section" id="gimnasios" aria-labelledby="gyms-title">
+  <div class="directory-heading"><div><p class="section-kicker">FUERZA · PESAS · FITNESS</p><h2 id="gyms-title">Encuentra dónde entrenar.</h2><p>Revisa qué ofrece cada lugar y consulta sus horarios, planes o clases directamente.</p></div><span class="directory-stamp">VALDIVIA<br><strong>GYM GUIDE</strong></span></div>
+  <div class="directory-grid gym-grid">
+    {% for gym in gyms %}
+    <article class="directory-card gym-card">
+      <div class="directory-art gym-art gym-art-{{ loop.index }}"><span aria-hidden="true">{{ gym.icon }}</span><small>{{ gym.focus }}</small></div>
+      <div class="directory-content"><p class="directory-category">{{ gym.focus }}</p><h3>{{ gym.name }}</h3><p>{{ gym.description }}</p>
+        <dl class="directory-details"><div><dt>Ubicación</dt><dd>{{ gym.location }}</dd></div><div><dt>Horario publicado</dt><dd>{{ gym.hours }}</dd></div><div><dt>Entrenamiento</dt><dd>{{ gym.equipment }}</dd></div></dl>
+        <div class="directory-actions"><a class="directory-primary" href="{{ gym.url }}" target="_blank" rel="noopener noreferrer">Planes e información <span aria-hidden="true">↗</span></a><a class="directory-map" href="https://www.google.com/maps/search/?api=1&query={{ gym.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="directory-note">Los gimnasios mantienen sus propios planes, precios e inscripciones. Zonesport te ayuda a encontrarlos; confirma los datos con cada sede antes de ir.</p>
+</section>
+
+<section class="directory-section explore-section" id="explora" aria-labelledby="trails-title">
+  <div class="directory-heading"><div><p class="section-kicker">AIRE LIBRE · NATURALEZA</p><h2 id="trails-title">Una salida también cuenta.</h2><p>Invita a alguien, elige un lugar y disfruta Valdivia caminando.</p></div><span class="directory-stamp">SAL A<br><strong>EXPLORAR</strong></span></div>
+  <div class="directory-grid explore-grid">
+    {% for place in trails %}
+    <article class="directory-card explore-card">
+      <div class="explore-art explore-art-{{ loop.index }}" aria-hidden="true"><span>{{ place.icon }}</span><small>{{ place.kind }}</small></div>
+      <div class="directory-content"><p class="directory-category">{{ place.kind }}</p><h3>{{ place.name }}</h3><p>{{ place.description }}</p>
+        <dl class="directory-details"><div><dt>Ubicación</dt><dd>{{ place.location }}</dd></div></dl>
+        <div class="directory-actions"><a class="directory-primary" href="{{ place.url }}" target="_blank" rel="noopener noreferrer">Información del lugar <span aria-hidden="true">↗</span></a><a class="directory-map" href="https://www.google.com/maps/search/?api=1&query={{ place.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="directory-note">Los horarios, accesos y condiciones pueden cambiar según la temporada. Revisa la información del lugar antes de salir.</p>
+</section>
+
+<section class="landing-cta">
+  <div><p class="section-kicker">TU PRÓXIMO PLAN EN VALDIVIA</p><h2>Juega, entrena<br>o sal a explorar.</h2></div>
+  <a class="button hero-primary" href="#actividades">Elige una actividad <span aria-hidden="true">↗</span></a>
+</section>
+<script src="{{ url_for('static', filename='home.js', v='20261202-1') }}" defer></script>
+{% endblock %}
