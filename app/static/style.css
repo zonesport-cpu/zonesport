@@ -60,4 +60,46 @@
 .maintenance-empty strong{color:#e9f0e7;font-size:12px}
 .maintenance-empty p{margin:4px 0 0;color:#9eaca2;font-size:11px;line-height:1.5}
 @media(max-width:760px){.maintenance-create{padding:16px}.maintenance-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.maintenance-form>.maintenance-field:first-of-type{grid-column:1/-1}.maintenance-reason{grid-column:1/-1}.maintenance-submit{grid-column:1/-1;justify-self:stretch}.maintenance-create-heading>span{display:none}}
-@media(max-width:480px){.maintenance-form{grid-template-columns:1fr}.maintenance-form>.maintenance-field:first-of-type,.maintenance-reason{grid-column:auto}.maintenance-submit{grid-column:auto}.maintenance-card{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.maintenance-card-icon{width:32px;height:32px}.maintenance-card>form{grid-column:2;justify-self:start}.maintenance-list-heading h3{font-size:14px}}
+@media(max-width:480px){.maintenance-form{grid-template-columns:1fr}.maintenance-form>.maintenance-field:first-of-type,.maintenance-reason{grid-column:auto}.maintenance-submit{grid-column:auto}.admin-card.admin-row.maintenance-card{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.maintenance-card-icon{width:32px;height:32px}.maintenance-card>form{grid-column:2;justify-self:start}.maintenance-list-heading h3{font-size:14px}}
+
+/* Controles y estados coherentes en todo el centro de administración. */
+.admin-panel select,.admin-panel input:not([type=checkbox]):not([type=hidden]),.admin-panel textarea{color-scheme:dark}
+.admin-panel :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){border-radius:8px;background-color:#0d1511;color:#f1f5ee}
+.admin-panel :is(input:not([type=checkbox]):not([type=hidden]),select,textarea):focus-visible{outline:2px solid #b8f20b;outline-offset:2px;border-color:#b8f20b}
+.admin-section-copy{max-width:780px;margin:0 0 20px;color:#aebbb2;font-size:13px;line-height:1.7}
+.blocked-date-create{padding:19px;border:1px solid #35443a;border-radius:13px;background:linear-gradient(145deg,#17221c,#121a16)}
+.blocked-date-create h3{margin:0;color:#eff4ec;font:700 16px Manrope,sans-serif}
+.blocked-date-create>p{margin:6px 0 17px;color:#aebbb2;font-size:12px;line-height:1.55}
+.blocked-date-form{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(250px,1.3fr) auto;align-items:end;gap:13px}
+.blocked-date-field{display:grid;gap:7px;color:#d8e2d8;font-size:11px;font-weight:700}
+.blocked-date-field input{width:100%;height:43px;padding:0 11px;border:1px solid #3a4b40;background:#0c1410;color:#f1f5ee;font:500 12px 'DM Sans',sans-serif}
+.blocked-date-form .button{min-height:43px;white-space:nowrap}
+.blocked-date-form .button span{font-size:17px}
+.blocked-date-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px!important;border-color:#344239;background:#141e18}
+.blocked-date-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid #a5d54c44;border-radius:9px;background:#202c1d;color:#c4f34a}
+.blocked-date-copy{display:grid;gap:4px;min-width:0}
+.blocked-date-copy strong{color:#edf3eb;font-size:12px}
+.blocked-date-copy span{color:#aebbb2;font-size:11px;overflow-wrap:anywhere}
+.blocked-date-remove{min-height:35px;padding:0 11px;border:1px solid #43523d;border-radius:7px;background:#1b2819;color:#c4f34a;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.blocked-date-remove:hover{border-color:#c4f34a;background:#26371b}
+.admin-empty-state{display:flex;align-items:center;gap:12px;padding:17px;border:1px dashed #3a4b40;border-radius:10px}
+.admin-empty-state>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#20301d;color:#c4f34a}
+.admin-empty-state strong{color:#e9f0e7;font-size:12px}
+.admin-empty-state p{margin:4px 0 0;color:#9eaca2;font-size:11px;line-height:1.5}
+.calendar-admin-title{padding:8px 12px;border:1px solid #37483b;border-radius:30px;background:#17231a;color:#c4f34a;font-size:12px}
+.facility-admin-thumb{flex:none;width:52px;height:42px;border:1px solid #394a3d;border-radius:8px;object-fit:cover;background:#17231c}
+.booking-calendar{padding:12px;border:1px solid #35443a;border-radius:12px;background:#111915}
+.booking-calendar-day{border-radius:9px;transition:background .15s,border-color .15s,transform .15s}
+.booking-calendar-day:hover:not(.outside-month){transform:translateY(-1px)}
+.admin-table-wrap{border:1px solid #344239;border-radius:11px;background:#111915}
+.admin-table{margin-top:0}
+.admin-table th{position:sticky;top:0;background:#18231c}
+.admin-table tbody tr{transition:background .15s}
+.admin-table tbody tr:hover{background:#19241d}
+.user-search-form{padding:14px;border:1px solid #344239;border-radius:11px;background:#111915}
+.user-search-form input{flex:1;min-width:220px;height:41px}
+.admin-account-heading{align-items:center}
+.admin-panel :is(.admin-anchor,.button,.reservation-filters button,.user-search-form button){min-height:39px}
+.admin-panel :is(.admin-anchor,.button):focus-visible,.blocked-date-remove:focus-visible,.maintenance-remove:focus-visible{outline:2px solid #e8f5d7;outline-offset:3px}
+@media(max-width:760px){.blocked-date-create{padding:16px}.blocked-date-form{grid-template-columns:1fr 1fr}.blocked-date-field:nth-of-type(2){grid-column:1/-1}.blocked-date-form .button{grid-column:1/-1;justify-self:stretch}.admin-account-heading{align-items:flex-start}.admin-table-wrap{overflow-x:auto}.admin-table{min-width:650px}.booking-calendar{padding:7px}}
+@media(max-width:480px){.blocked-date-form{grid-template-columns:1fr}.blocked-date-field:nth-of-type(2),.blocked-date-form .button{grid-column:auto}.blocked-date-card{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:11px!important}.blocked-date-icon{width:31px;height:31px}.blocked-date-card>form{grid-column:2;justify-self:start}.admin-account-heading{gap:12px}.admin-account-heading .admin-anchor{width:100%;justify-content:center}.user-search-form{align-items:stretch}.user-search-form input{min-width:100%}.calendar-admin-title{font-size:10px}}

@@ -28,7 +28,7 @@
   <div class="admin-list">
     {% for f in facilities %}
     <details class="facility-admin-card">
-      <summary><span class="facility-admin-icon" aria-hidden="true">⌖</span><span class="facility-admin-title"><strong>{{ f.name }}</strong><small>{{ f.sport }} · {{ f.location or 'Valdivia' }}</small></span><span class="facility-status {{ 'is-active' if f.is_active else 'is-inactive' }}">{{ 'Activa' if f.is_active else 'Inactiva' }}</span><span class="facility-expand">Editar⌄</span></summary>
+      <summary>{% if f.image_url %}<img class="facility-admin-thumb" src="{{ f.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="facility-admin-icon" aria-hidden="true">⌖</span>{% endif %}<span class="facility-admin-title"><strong>{{ f.name }}</strong><small>{{ f.sport }} · {{ f.location or 'Valdivia' }}</small></span><span class="facility-status {{ 'is-active' if f.is_active else 'is-inactive' }}">{{ 'Activa' if f.is_active else 'Inactiva' }}</span><span class="facility-expand">Editar⌄</span></summary>
       <form method="post" action="{{ url_for('main.admin_update_facility', facility_id=f.id) }}" class="facility-edit-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label>Nombre<input name="name" maxlength="100" value="{{ f.name }}" required></label>
@@ -67,6 +67,7 @@
 
 <section class="admin-section admin-panel" id="calendario">
   <div class="section-head"><div><p class="eyebrow">PLANIFICACIÓN</p><h2>Calendario de reservas</h2></div><span class="calendar-admin-title">{{ calendar_title }}</span></div>
+  <p class="admin-section-copy">Consulta la actividad por día. Selecciona una fecha para revisar sus reservas.</p>
   <div class="booking-calendar">
     <div class="booking-calendar-weekdays">{% for day_name in ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'] %}<span>{{ day_name }}</span>{% endfor %}</div>
     {% for week in calendar_weeks %}<div class="booking-calendar-week">
@@ -97,9 +98,8 @@
 </section>
 
 <section class="admin-section admin-panel" id="cuentas">
-  <div class="section-head"><div><p class="eyebrow">USUARIOS</p><h2>Cuentas</h2></div></div>
-  <div class="section-head"><a class="admin-anchor" href="{{ url_for('main.admin_export_users') }}">Descargar cuentas CSV</a></div>
-  <form class="user-search-form" method="get" action="{{ url_for('main.admin_dashboard') }}#cuentas"><input type="hidden" name="year" value="{{ year }}"><input type="hidden" name="month" value="{{ month }}"><label for="user-search">Buscar cuenta</label><input id="user-search" type="search" name="user_q" value="{{ user_search }}" placeholder="Nombre o correo"><button class="button" type="submit">Buscar</button></form>
+  <div class="section-head admin-account-heading"><div><p class="eyebrow">USUARIOS</p><h2>Cuentas</h2></div><a class="admin-anchor" href="{{ url_for('main.admin_export_users') }}">Descargar cuentas CSV</a></div>
+  <form class="user-search-form" method="get" action="{{ url_for('main.admin_dashboard') }}#cuentas"><input type="hidden" name="year" value="{{ year }}"><input type="hidden" name="month" value="{{ month }}"><label for="user-search">Buscar cuenta</label><input id="user-search" type="search" name="user_q" value="{{ user_search }}" placeholder="Nombre o correo"><button class="button" type="submit">Buscar cuentas</button></form>
   <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Usuario</th><th>Correo</th><th>Registro</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
     {% for u in users %}<tr><td>{{ u.username }}{% if u.is_admin %}<small>Administración</small>{% endif %}</td><td>{{ u.email }}</td><td>{{ u.created_at.strftime('%d/%m/%Y %H:%M') }}</td><td><span class="reservation-status {{ 'confirmed' if u.is_active else 'cancelled' }}">{{ 'Activa' if u.is_active else 'Suspendida' }}</span></td><td>{% if not u.is_admin and u.id != session.get('user_id') %}<form method="post" action="{{ url_for('main.admin_toggle_customer',user_id=u.id) }}" data-confirm="{{ '¿Suspender esta cuenta? Sus sesiones activas se cerrarán.' if u.is_active else '¿Reactivar esta cuenta?' }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_q" value="{{ user_search }}"><input type="hidden" name="is_active" value="{{ '0' if u.is_active else '1' }}"><button class="text-button" type="submit">{{ 'Suspender' if u.is_active else 'Reactivar' }}</button></form>{% else %}<span class="table-muted">Protegida</span>{% endif %}</td></tr>
     {% else %}<tr><td colspan="5">No hay cuentas que coincidan con la búsqueda.</td></tr>{% endfor %}
@@ -108,29 +108,37 @@
 
 <section class="admin-section admin-panel" id="feriados">
   <div class="section-head"><div><p class="eyebrow">CALENDARIO</p><h2>Fechas bloqueadas</h2></div></div>
-  <p>Los feriados de Chile y Los Ríos se bloquean automáticamente. Puedes agregar cierres por mantención, clima o eventos.</p>
-  <form method="post" action="{{ url_for('main.admin_add_blocked_date') }}" class="admin-inline-form">
+  <p class="admin-section-copy">Los feriados de Chile y Los Ríos se bloquean automáticamente. Agrega aquí cierres por mantención, clima o eventos.</p>
+  <div class="blocked-date-create"><h3>Bloquear un día</h3><p>Elige la fecha y registra por qué no estará disponible.</p>
+  <form method="post" action="{{ url_for('main.admin_add_blocked_date') }}" class="admin-inline-form blocked-date-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <label>Fecha<input type="date" name="blocked_date" required></label>
-    <label>Motivo<input type="text" name="name" maxlength="120" required placeholder="Mantención del recinto"></label>
-    <button class="button" type="submit">Bloquear fecha</button>
+    <label class="blocked-date-field">Fecha<input type="date" name="blocked_date" required></label>
+    <label class="blocked-date-field">Motivo<input type="text" name="name" maxlength="120" required placeholder="Ej.: evento del recinto"></label>
+    <button class="button" type="submit">Bloquear fecha <span aria-hidden="true">→</span></button>
   </form>
+  </div>
   <div class="admin-list">
-    {% for item in blocked_dates %}<article class="admin-card admin-row"><p><strong>{{ item.blocked_date.strftime('%d/%m/%Y') }}</strong> · {{ item.name }}</p><form method="post" action="{{ url_for('main.admin_remove_blocked_date',block_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Desbloquear</button></form></article>
-    {% else %}<p>No hay cierres manuales registrados.</p>{% endfor %}
+    {% for item in blocked_dates %}<article class="admin-card admin-row blocked-date-card"><span class="blocked-date-icon" aria-hidden="true">▦</span><div class="blocked-date-copy"><strong>{{ item.blocked_date.strftime('%d/%m/%Y') }}</strong><span>{{ item.name }}</span></div><form method="post" action="{{ url_for('main.admin_remove_blocked_date',block_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="blocked-date-remove" type="submit">Desbloquear</button></form></article>
+    {% else %}<div class="admin-empty-state"><span aria-hidden="true">✓</span><div><strong>No hay cierres manuales</strong><p>Las fechas que bloquees aparecerán en esta lista.</p></div></div>{% endfor %}
   </div>
 </section>
 
 <section class="admin-section admin-panel" id="mantenciones">
   <div class="section-head"><div><p class="eyebrow">DISPONIBILIDAD</p><h2>Mantenciones y cierres por horario</h2></div></div>
-  <p>Bloquea un periodo de una instalación para que no aparezca disponible. Si existen reservas en ese tramo, primero deberás reprogramarlas o cancelarlas.</p>
-  <form method="post" action="{{ url_for('main.admin_create_maintenance') }}" class="admin-inline-form">
+  <p class="maintenance-description">Programa un cierre temporal. La instalación dejará de aparecer disponible durante el período seleccionado.</p>
+  <div class="maintenance-create">
+  <div class="maintenance-create-heading"><div><h3>Programar un cierre</h3><p>Completa los datos para bloquear un tramo horario.</p></div><span>GESTIÓN DE DISPONIBILIDAD</span></div>
+  <form method="post" action="{{ url_for('main.admin_create_maintenance') }}" class="admin-inline-form maintenance-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <label>Instalación<select name="facility_id" required>{% for f in facilities if f.is_active %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}</select></label>
-    <label>Desde<input type="datetime-local" name="starts_at" required></label><label>Hasta<input type="datetime-local" name="ends_at" required></label>
-    <label>Motivo<input name="reason" maxlength="240" required placeholder="Mantención, evento o cierre temporal"></label><button class="button" type="submit">Programar cierre</button>
+    <label class="maintenance-field">Instalación<select name="facility_id" required>{% for f in facilities if f.is_active %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}</select></label>
+    <label class="maintenance-field">Desde<input type="datetime-local" name="starts_at" required></label>
+    <label class="maintenance-field">Hasta<input type="datetime-local" name="ends_at" required></label>
+    <label class="maintenance-field maintenance-reason">Motivo<input name="reason" maxlength="240" required placeholder="Ej.: mantención de iluminación"></label>
+    <button class="button maintenance-submit" type="submit"><span aria-hidden="true">＋</span> Programar cierre</button>
   </form>
-  <div class="admin-list">{% for block in maintenance_blocks %}<article class="admin-card admin-row"><p><strong>{{ block.facility_name }}</strong> · {{ block.starts_at.strftime('%d/%m/%Y %H:%M') }}–{{ block.ends_at.strftime('%d/%m/%Y %H:%M') }}<br>{{ block.reason }}</p><form method="post" action="{{ url_for('main.admin_remove_maintenance',block_id=block.id) }}" data-confirm="¿Eliminar este cierre por horario?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Eliminar</button></form></article>{% else %}<p>No hay mantenciones futuras registradas.</p>{% endfor %}</div>
+  </div>
+  <div class="maintenance-list-heading"><h3>Cierres programados</h3><span>{{ maintenance_blocks|length }} registrados</span></div>
+  <div class="admin-list maintenance-list">{% for block in maintenance_blocks %}<article class="admin-card admin-row maintenance-card"><div class="maintenance-card-icon" aria-hidden="true">▦</div><div class="maintenance-card-content"><strong>{{ block.facility_name }}</strong><span>{{ block.starts_at.strftime('%d/%m/%Y · %H:%M') }} — {{ block.ends_at.strftime('%d/%m/%Y · %H:%M') }}</span><small>{{ block.reason }}</small></div><form method="post" action="{{ url_for('main.admin_remove_maintenance',block_id=block.id) }}" data-confirm="¿Eliminar este cierre por horario?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="maintenance-remove" type="submit" aria-label="Eliminar cierre de {{ block.facility_name }}">Eliminar</button></form></article>{% else %}<div class="maintenance-empty"><span aria-hidden="true">✓</span><div><strong>No hay cierres programados</strong><p>Cuando agregues una mantención o un cierre, aparecerá aquí.</p></div></div>{% endfor %}</div>
 </section>
 
 <section class="admin-section admin-panel" id="actividad">
