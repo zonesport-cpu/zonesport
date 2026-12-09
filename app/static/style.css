@@ -28,3 +28,36 @@
 .admin-quick-nav{top:76px;z-index:6}.admin-section{scroll-margin-top:155px}@media(max-width:700px){.admin-quick-nav{top:68px}}
 
 .admin-panel[hidden]{display:none!important}.admin-quick-nav a.is-active{border-color:var(--lime);background:#24310d;color:var(--lime)}
+
+/* Administración: cierres horarios */
+.maintenance-description{max-width:760px;margin:0 0 22px;color:#aebbb2;font-size:14px;line-height:1.7}
+.maintenance-create{padding:20px;border:1px solid #35443a;border-radius:13px;background:linear-gradient(145deg,#17221c,#121a16)}
+.maintenance-create-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.maintenance-create-heading h3,.maintenance-list-heading h3{margin:0;color:#f0f4ed;font:700 16px Manrope,sans-serif}
+.maintenance-create-heading p{margin:6px 0 0;color:#aebbb2;font-size:12px;line-height:1.55}
+.maintenance-create-heading>span{flex:none;padding:7px 10px;border:1px solid #394a3d;border-radius:30px;color:#b9c7bb;font-size:9px;font-weight:800;letter-spacing:.8px}
+.maintenance-form{display:grid;grid-template-columns:minmax(180px,1.25fr) repeat(2,minmax(170px,1fr));gap:14px;align-items:end}
+.maintenance-field{display:grid;gap:7px;color:#d8e2d8;font-size:11px;font-weight:700}
+.maintenance-field input,.maintenance-field select{width:100%;min-width:0;height:44px;padding:0 11px;border:1px solid #3a4b40;border-radius:8px;background:#0c1410;color:#f1f5ee;color-scheme:dark;font:500 12px 'DM Sans',sans-serif}
+.maintenance-field select{appearance:auto}
+.maintenance-field input:focus,.maintenance-field select:focus{outline:2px solid #b8f20b;outline-offset:2px;border-color:#b8f20b}
+.maintenance-reason{grid-column:1/3}
+.maintenance-submit{min-height:44px;justify-self:start;padding:0 18px;border-radius:8px}
+.maintenance-submit span{font-size:18px}
+.maintenance-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}
+.maintenance-list-heading>span{color:#9eaca2;font-size:11px}
+.maintenance-list{margin-top:0}
+.admin-card.admin-row.maintenance-card{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:13px;padding:14px 16px;border-color:#344239;background:#141e18}
+.maintenance-card-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #a5d54c44;border-radius:10px;background:#202c1d;color:#c4f34a;font-size:17px}
+.maintenance-card-content{display:grid;gap:4px;min-width:0}
+.maintenance-card-content strong{color:#eff4ec;font-size:13px}
+.maintenance-card-content>span{color:#c4f34a;font-size:11px;font-weight:700}
+.maintenance-card-content small{overflow-wrap:anywhere;color:#aebbb2;font-size:11px;white-space:normal!important}
+.maintenance-remove{min-height:36px;padding:0 12px;border:1px solid #664342;border-radius:7px;background:#281b1a;color:#ffc0b4;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.maintenance-remove:hover{border-color:#ff897a;background:#39201e}
+.maintenance-empty{display:flex;align-items:center;gap:13px;padding:18px;border:1px dashed #3a4b40;border-radius:10px;color:#c4f34a}
+.maintenance-empty>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#20301d;font-size:16px}
+.maintenance-empty strong{color:#e9f0e7;font-size:12px}
+.maintenance-empty p{margin:4px 0 0;color:#9eaca2;font-size:11px;line-height:1.5}
+@media(max-width:760px){.maintenance-create{padding:16px}.maintenance-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.maintenance-form>.maintenance-field:first-of-type{grid-column:1/-1}.maintenance-reason{grid-column:1/-1}.maintenance-submit{grid-column:1/-1;justify-self:stretch}.maintenance-create-heading>span{display:none}}
+@media(max-width:480px){.maintenance-form{grid-template-columns:1fr}.maintenance-form>.maintenance-field:first-of-type,.maintenance-reason{grid-column:auto}.maintenance-submit{grid-column:auto}.maintenance-card{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}.maintenance-card-icon{width:32px;height:32px}.maintenance-card>form{grid-column:2;justify-self:start}.maintenance-list-heading h3{font-size:14px}}
