@@ -2,7 +2,7 @@
 {% block title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
 {% block social_title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
 {% block social_description %}Encuentra canchas para reservar, gimnasios para entrenar y rutas para caminar en Valdivia.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261208-1') }}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261208-2') }}">{% endblock %}
 {% block content %}
 <section class="landing-hero" aria-labelledby="hero-title">
   <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
@@ -60,16 +60,19 @@
   </div>
 </section>
 
-<section class="athlete-feature" aria-labelledby="athlete-title">
-  <div class="athlete-feature-photo">
-    <img src="{{ url_for('static', filename='images/atleta-zonesport.jpg') }}" alt="Atleta entrenando con cadenas en un gimnasio" loading="lazy">
-    <span class="athlete-photo-tag">ACTITUD DEPORTIVA</span>
-  </div>
-  <div class="athlete-feature-copy">
-    <p class="section-kicker">MÁS QUE UNA CANCHA</p>
-    <h2 id="athlete-title">La motivación<br>empieza con un plan.</h2>
-    <p>Encuentra dónde entrenar, organiza tu próximo partido y reserva un espacio deportivo en Valdivia.</p>
-    <a class="button hero-primary" href="#instalaciones">Encuentra tu espacio <span aria-hidden="true">↗</span></a>
+<section class="motivation-section" aria-labelledby="motivation-title">
+  <div class="motivation-heading"><p class="section-kicker">MUÉVETE A TU MANERA</p><h2 id="motivation-title">Encuentra tu impulso.</h2><p>Cada persona tiene su ritmo. Elige un lugar y empieza con tu próximo entrenamiento.</p></div>
+  <div class="motivation-grid">
+    <a class="motivation-card motivation-women" href="#gimnasios">
+      <img src="{{ url_for('static', filename='images/motivation-female.png') }}" alt="Deportista entrenando fuerza con barra en un gimnasio" loading="lazy">
+      <span class="motivation-shade" aria-hidden="true"></span>
+      <span class="motivation-copy"><span class="activity-eyebrow">FUERZA A TU RITMO</span><strong>Tu constancia<br>construye fuerza.</strong><small>Encuentra un espacio donde entrenar.</small><span class="activity-card-link">Explorar gimnasios <b aria-hidden="true">↗</b></span></span>
+    </a>
+    <a class="motivation-card motivation-men" href="#gimnasios">
+      <img src="{{ url_for('static', filename='images/motivation-male.png') }}" alt="Deportista terminando una sesión de fuerza en el gimnasio" loading="lazy">
+      <span class="motivation-shade" aria-hidden="true"></span>
+      <span class="motivation-copy"><span class="activity-eyebrow">UN DÍA A LA VEZ</span><strong>El siguiente paso<br>empieza hoy.</strong><small>Descubre lugares para entrenar en Valdivia.</small><span class="activity-card-link">Ver lugares <b aria-hidden="true">↗</b></span></span>
+    </a>
   </div>
 </section>
 
