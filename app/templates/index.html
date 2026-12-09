@@ -2,7 +2,7 @@
 {% block title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
 {% block social_title %}Zonesport · Deporte y lugares para explorar en Valdivia{% endblock %}
 {% block social_description %}Encuentra canchas para reservar, gimnasios para entrenar y rutas para caminar en Valdivia.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261203-2') }}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261208-1') }}">{% endblock %}
 {% block content %}
 <section class="landing-hero" aria-labelledby="hero-title">
   <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
@@ -32,11 +32,11 @@
   </div>
 </section>
 
-<section class="landing-intro" aria-label="Beneficios de Zonesport">
-  <div class="intro-label"><span class="intro-dot"></span> MUÉVETE A TU MANERA</div>
-  <div class="intro-item"><span class="intro-icon" aria-hidden="true">⌖</span><span><strong>Lugares locales</strong><small>Ideas cerca de ti</small></span></div>
-  <div class="intro-item"><span class="intro-icon" aria-hidden="true">◷</span><span><strong>Información útil</strong><small>Horarios y accesos</small></span></div>
-  <div class="intro-item"><span class="intro-icon" aria-hidden="true">✓</span><span><strong>Una sola guía</strong><small>Jugar, entrenar o pasear</small></span></div>
+<section class="landing-intro" aria-label="Explora las secciones de Zonesport">
+  <div class="intro-label"><span class="intro-dot"></span><span>TODO EL DEPORTE LOCAL<small>Elige por dónde empezar</small></span></div>
+  <a class="intro-item" href="#instalaciones"><span class="intro-icon" aria-hidden="true">01</span><span><strong>Canchas</strong><small>{{ facilities|length }} espacios · revisa horarios</small></span><span class="intro-arrow" aria-hidden="true">↗</span></a>
+  <a class="intro-item" href="#gimnasios"><span class="intro-icon" aria-hidden="true">02</span><span><strong>Gimnasios</strong><small>{{ gyms|length }} lugares para entrenar</small></span><span class="intro-arrow" aria-hidden="true">↗</span></a>
+  <a class="intro-item" href="#explora"><span class="intro-icon" aria-hidden="true">03</span><span><strong>Aire libre</strong><small>{{ trails|length }} rutas y lugares</small></span><span class="intro-arrow" aria-hidden="true">↗</span></a>
 </section>
 
 <section class="activity-overview" id="actividades" aria-labelledby="activities-title">
