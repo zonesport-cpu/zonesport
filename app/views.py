@@ -15,6 +15,13 @@ from .mongo_db import get_db, log_event, next_id, transaction
 
 main = Blueprint("main", __name__)
 TURNOVER_MINUTES = 15
+FACILITY_LOCAL_IMAGES = {
+    "coliseo municipal antonio azurmendy": "images/coliseo-valdivia.png",
+    "cancha san antonio": "images/cancha-san-antonio.jpg",
+    "estadio parque municipal": "images/parque-municipal.jpeg",
+    "complejo anfa": "images/complejo-anfa.jpg",
+    "estadio de niebla": "images/estadio-de-niebla.jpg",
+}
 
 
 def _turnover(facility):
@@ -161,6 +168,33 @@ def _clean_image_url(value):
     return value[:1000]
 
 
+def _public_facilities():
+    """Return active reservable venues and attach only verified local imagery."""
+    try:
+        facilities = list(get_db().facilities.find({"is_active": True}).sort("name_key", 1))
+    except Exception:
+        facilities = []
+    for facility in facilities:
+        facility["description"] = facility.get("description") or "Espacio deportivo en Valdivia."
+        filename = FACILITY_LOCAL_IMAGES.get(facility.get("name_key", ""))
+        facility["image_src"] = facility.get("image_url") or (url_for("static", filename=filename) if filename else None)
+    return facilities
+
+
+def _activity_directories():
+    gyms = [
+        {"name": "KineMove · Open Gym", "location": "Arauco 380, centro de Valdivia", "hours": "Lun–vie 08:00–20:30 · sáb 09:00–14:00", "focus": "Fuerza y pesos libres", "equipment": "Barras, discos, mancuernas, kettlebells, rack y anillas.", "description": "Entrenamiento libre de fuerza, con opción de orientación profesional y planes personalizados.", "url": "https://kinesiologiavaldivia.cl/gimnasio-valdivia/", "map": "Arauco 380, Valdivia, Chile", "icon": "↗", "image_src": None},
+        {"name": "Sportlife Valdivia", "location": "Av. Francia 2651, local 16", "hours": "Lun–vie 07:00–22:00 · sáb 08:00–19:00 · dom y festivos 09:00–14:00", "focus": "Sala fitness y clases", "equipment": "Consulta directamente con la sede qué equipamiento de musculación está disponible.", "description": "Gimnasio con clases y entrenadores. Revisa sus planes, actividades y condiciones de acceso.", "url": "https://www.sportlife.cl/sedes/sede-valdivia/", "map": "Av. Francia 2651 local 16, Valdivia, Chile", "icon": "✳", "image_src": None},
+    ]
+    trails = [
+        {"name": "Parque Urbano El Bosque", "location": "Av. Simpson 301, sector El Bosque", "kind": "Senderos de bosque y humedal", "description": "Reserva natural urbana con senderos interpretativos. El Sendero de los Sentidos incluye 285 metros de pasarela de acceso universal.", "url": "https://parqueurbano.cl/", "map": "Parque Urbano El Bosque, Av. Simpson 301, Valdivia", "icon": "♧", "image_src": url_for("static", filename="images/parque-urbano-el-bosque.jpg")},
+        {"name": "Parque Saval", "location": "Isla Teja, Valdivia", "kind": "Paseo entre áreas verdes y senderos", "description": "Alternativa para pasear y recorrer el parque, sus áreas verdes y la Laguna de los Lotos.", "url": "https://www.munivaldivia.cl/doctos/plan_regulador/anexos_pladetur.pdf#page=4", "map": "Parque Saval, Isla Teja, Valdivia", "icon": "♧", "image_src": None},
+        {"name": "Sendero Borde de Humedal Angachilla", "location": "Sector Portal del Sol, Valdivia", "kind": "Caminata junto al humedal", "description": "Recorrido peatonal junto al humedal Angachilla. Revisa avisos locales antes de ir por posibles cierres o trabajos.", "url": "https://munivaldivia.cl/2025/05/23/alcaldesa-amtmann-inaugura-nuevo-sendero-iluminado-que-rodea-humedal-en-sector-portal-del-sol/", "map": "Sendero Borde de Humedal Angachilla, Portal del Sol, Valdivia", "icon": "♧", "image_src": url_for("static", filename="images/humedal-angachilla.jpg")},
+        {"name": "Jardín Botánico UACh", "location": "Campus Isla Teja, Universidad Austral de Chile", "kind": "Paseo natural y educación ambiental", "description": "Espacio para conocer colecciones de plantas y biodiversidad. Las visitas guiadas se solicitan a la universidad.", "url": "https://ciencias.uach.cl/jardinbotanico/", "map": "Jardín Botánico UACh, Campus Isla Teja, Valdivia", "icon": "♧", "image_src": None},
+    ]
+    return gyms, trails
+
+
 def _decorate_reservation(reservation, include_user=False):
     db = get_db()
     facility = db.facilities.find_one({"id": reservation["facility_id"]}) or {}
@@ -178,23 +212,27 @@ def _decorate_reservation(reservation, include_user=False):
 
 @main.get("/")
 def index():
-    try:
-        facilities = list(get_db().facilities.find({"is_active": True}).sort("name_key", 1))
-        for facility in facilities:
-            facility["description"] = facility.get("description") or "Espacio deportivo en Valdivia."
-    except Exception:
-        facilities = []
-    gyms = [
-        {"name": "KineMove · Open Gym", "location": "Arauco 380, centro de Valdivia", "hours": "Lun–vie 08:00–20:30 · sáb 09:00–14:00", "focus": "Fuerza y pesos libres", "equipment": "Barras, discos, mancuernas, kettlebells, rack y anillas.", "description": "Entrenamiento libre de fuerza, con opción de orientación profesional y planes personalizados.", "url": "https://kinesiologiavaldivia.cl/gimnasio-valdivia/", "map": "Arauco 380, Valdivia, Chile", "icon": "↗"},
-        {"name": "Sportlife Valdivia", "location": "Av. Francia 2651, local 16", "hours": "Lun–vie 07:00–22:00 · sáb 08:00–19:00 · dom y festivos 09:00–14:00", "focus": "Sala fitness y clases", "equipment": "Consulta directamente con la sede qué equipamiento de musculación está disponible.", "description": "Gimnasio con clases y entrenadores. Revisa sus planes, actividades y condiciones de acceso.", "url": "https://www.sportlife.cl/sedes/sede-valdivia/", "map": "Av. Francia 2651 local 16, Valdivia, Chile", "icon": "✳"},
-    ]
-    trails = [
-        {"name": "Parque Urbano El Bosque", "location": "Av. Simpson 301, sector El Bosque", "kind": "Senderos de bosque y humedal", "description": "Reserva natural urbana con senderos interpretativos. El Sendero de los Sentidos incluye 285 metros de pasarela de acceso universal.", "url": "https://parqueurbano.cl/", "map": "Parque Urbano El Bosque, Av. Simpson 301, Valdivia", "icon": "♧"},
-        {"name": "Parque Saval", "location": "Isla Teja, Valdivia", "kind": "Paseo entre áreas verdes y senderos", "description": "Alternativa para pasear y recorrer el parque, sus áreas verdes y la Laguna de los Lotos.", "url": "https://www.munivaldivia.cl/doctos/plan_regulador/anexos_pladetur.pdf#page=4", "map": "Parque Saval, Isla Teja, Valdivia", "icon": "♧"},
-        {"name": "Sendero Borde de Humedal Angachilla", "location": "Sector Portal del Sol, Valdivia", "kind": "Caminata junto al humedal", "description": "Recorrido peatonal junto al humedal Angachilla. Revisa avisos locales antes de ir por posibles cierres o trabajos.", "url": "https://munivaldivia.cl/2025/05/23/alcaldesa-amtmann-inaugura-nuevo-sendero-iluminado-que-rodea-humedal-en-sector-portal-del-sol/", "map": "Sendero Borde de Humedal Angachilla, Portal del Sol, Valdivia", "icon": "♧"},
-        {"name": "Jardín Botánico UACh", "location": "Campus Isla Teja, Universidad Austral de Chile", "kind": "Paseo natural y educación ambiental", "description": "Espacio para conocer colecciones de plantas y biodiversidad. Las visitas guiadas se solicitan a la universidad.", "url": "https://ciencias.uach.cl/jardinbotanico/", "map": "Jardín Botánico UACh, Campus Isla Teja, Valdivia", "icon": "♧"},
-    ]
-    return render_template("index.html", facilities=facilities, gyms=gyms, trails=trails)
+    facilities = _public_facilities()
+    gyms, trails = _activity_directories()
+    return render_template("home.html", facilities=facilities, gyms=gyms, trails=trails)
+
+
+@main.get("/canchas/")
+def courts():
+    facilities = _public_facilities()
+    return render_template("activity_catalog.html", category="courts", items=[f for f in facilities if f.get("image_src")], pending_items=[f for f in facilities if not f.get("image_src")])
+
+
+@main.get("/gimnasios/")
+def gyms_catalog():
+    gyms, _ = _activity_directories()
+    return render_template("activity_catalog.html", category="gyms", items=[g for g in gyms if g.get("image_src")], pending_items=[g for g in gyms if not g.get("image_src")])
+
+
+@main.get("/aire-libre/")
+def outdoors_catalog():
+    _, trails = _activity_directories()
+    return render_template("activity_catalog.html", category="outdoors", items=[p for p in trails if p.get("image_src")], pending_items=[p for p in trails if not p.get("image_src")])
 
 
 @main.get("/panel/")
@@ -389,6 +427,10 @@ def admin_dashboard():
     month_start_dt, month_end_dt = datetime.combine(month_start, time.min), datetime.combine(month_end, time.min)
     facilities = list(db.facilities.find().sort("name_key", 1))
     for facility in facilities:
+        local_image = FACILITY_LOCAL_IMAGES.get(facility.get("name_key", ""))
+        facility["image_src"] = facility.get("image_url") or (url_for("static", filename=local_image) if local_image else None)
+    facilities_pending_image = sum(1 for facility in facilities if not facility.get("image_src"))
+    for facility in facilities:
         facility["opens_at_input"] = facility["opens_at"]
         facility["closes_at_input"] = facility["closes_at"]
         weekly = facility.get("hours_by_weekday")
@@ -472,7 +514,8 @@ def admin_dashboard():
         calendar_title=f"{['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][month]} {year}",
         month=month, year=year, previous_month=previous_month, next_month=month_end, selected_day=selected_day,
         facility_filter=facility_filter, status_filter=status_filter, search=search, user_search=user_search,
-        maintenance_blocks=maintenance_blocks, recent_events=recent_events)
+        maintenance_blocks=maintenance_blocks, recent_events=recent_events,
+        facilities_pending_image=facilities_pending_image)
 
 
 def _facility_form():

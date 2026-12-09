@@ -2,7 +2,7 @@
 {% block title %}Mis reservas · Zonesport{% endblock %}
 {% block content %}
 <section class="customer-dashboard">
-  <div class="customer-heading"><div><p class="eyebrow">TU ESPACIO ZONESPORT</p><h1>Hola, {{ session.get('username') }}</h1><p class="lead">Aquí tienes tus encuentros y comprobantes.</p></div><a class="button" href="{{ url_for('main.index') }}#instalaciones">Buscar recinto <span aria-hidden="true">↗</span></a></div>
+  <div class="customer-heading"><div><p class="eyebrow">TU ESPACIO ZONESPORT</p><h1>Hola, {{ session.get('username') }}</h1><p class="lead">Aquí tienes tus encuentros y comprobantes.</p></div><a class="button" href="{{ url_for('main.courts') }}">Buscar recinto <span aria-hidden="true">↗</span></a></div>
   {% if reservations %}
   <div class="customer-reservations">
     {% for r in reservations %}
@@ -18,7 +18,7 @@
     {% endfor %}
   </div>
   {% else %}
-  <div class="empty customer-empty"><span class="empty-icon" aria-hidden="true">⌖</span><h2>Tu próximo encuentro puede empezar aquí</h2><p>Aún no tienes reservas. Explora los espacios deportivos de Valdivia y elige un horario.</p><a class="button" href="{{ url_for('main.index') }}#instalaciones">Ver instalaciones</a></div>
+  <div class="empty customer-empty"><span class="empty-icon" aria-hidden="true">⌖</span><h2>Tu próximo encuentro puede empezar aquí</h2><p>Aún no tienes reservas. Explora los espacios deportivos de Valdivia y elige un horario.</p><a class="button" href="{{ url_for('main.courts') }}">Ver canchas</a></div>
   {% endif %}
 </section>
 <script src="{{ url_for('static',filename='admin.js',v='20261202-1') }}" defer></script>

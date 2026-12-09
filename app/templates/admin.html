@@ -25,10 +25,11 @@
 
 <section class="admin-section admin-panel" id="instalaciones">
   <div class="section-head"><div><p class="eyebrow">CATÁLOGO</p><h2>Instalaciones</h2></div><a class="admin-anchor" href="#nueva-instalacion">+ Agregar recinto</a></div>
+  {% if facilities_pending_image %}<p class="facility-image-review">{{ facilities_pending_image }} instalaciones sin foto propia. Añádela o desactiva el recinto si ya no debe ofrecerse.</p>{% endif %}
   <div class="admin-list">
     {% for f in facilities %}
     <details class="facility-admin-card">
-      <summary>{% if f.image_url %}<img class="facility-admin-thumb" src="{{ f.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="facility-admin-icon" aria-hidden="true">⌖</span>{% endif %}<span class="facility-admin-title"><strong>{{ f.name }}</strong><small>{{ f.sport }} · {{ f.location or 'Valdivia' }}</small></span><span class="facility-status {{ 'is-active' if f.is_active else 'is-inactive' }}">{{ 'Activa' if f.is_active else 'Inactiva' }}</span><span class="facility-expand">Editar⌄</span></summary>
+      <summary>{% if f.image_src %}<img class="facility-admin-thumb" src="{{ f.image_src }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="facility-admin-icon" aria-hidden="true">⌖</span>{% endif %}<span class="facility-admin-title"><strong>{{ f.name }}</strong><small>{{ f.sport }} · {{ f.location or 'Valdivia' }}</small></span>{% if not f.image_src %}<span class="facility-photo-pending">Foto pendiente</span>{% endif %}<span class="facility-status {{ 'is-active' if f.is_active else 'is-inactive' }}">{{ 'Activa' if f.is_active else 'Inactiva' }}</span><span class="facility-expand">Editar⌄</span></summary>
       <form method="post" action="{{ url_for('main.admin_update_facility', facility_id=f.id) }}" class="facility-edit-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label>Nombre<input name="name" maxlength="100" value="{{ f.name }}" required></label>

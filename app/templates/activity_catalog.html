@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% if category == 'courts' %}{% set page_title = 'Canchas y recintos' %}{% set page_intro = 'Elige un espacio deportivo, revisa sus horarios y solicita una reserva.' %}{% set page_kicker = 'RESERVA TU HORA' %}
+{% elif category == 'gyms' %}{% set page_title = 'Gimnasios' %}{% set page_intro = 'Conoce opciones para entrenar fuerza, pesas y acondicionamiento en Valdivia.' %}{% set page_kicker = 'FUERZA · PESAS · FITNESS' %}
+{% else %}{% set page_title = 'Deporte al aire libre' %}{% set page_intro = 'Encuentra parques, senderos y espacios urbanos para salir a caminar y moverte.' %}{% set page_kicker = 'PARQUES · SENDEROS · PASEOS' %}{% endif %}
+{% block title %}{{ page_title }} · Zonesport{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261208-3') }}">{% endblock %}
+{% block content %}
+<section class="activity-page" aria-labelledby="activity-title">
+  <nav class="activity-tabs" aria-label="Categorías de actividad"><a class="{{ 'is-active' if category == 'courts' else '' }}" href="{{ url_for('main.courts') }}">Canchas</a><a class="{{ 'is-active' if category == 'gyms' else '' }}" href="{{ url_for('main.gyms_catalog') }}">Gimnasios</a><a class="{{ 'is-active' if category == 'outdoors' else '' }}" href="{{ url_for('main.outdoors_catalog') }}">Aire libre</a></nav>
+  <header class="activity-page-heading"><p class="section-kicker">{{ page_kicker }} · VALDIVIA</p><h1 id="activity-title">{{ page_title }}</h1><p>{{ page_intro }}</p><a class="activity-back-link" href="{{ url_for('main.index') }}">← Volver a elegir actividad</a></header>
+  {% if items %}<div class="activity-catalog-grid">
+    {% for item in items %}<article class="activity-place-card"><div class="activity-place-photo"><img src="{{ item.image_src }}" alt="{{ item.name }} en Valdivia" loading="lazy"><span>{{ item.sport if category == 'courts' else (item.focus if category == 'gyms' else item.kind) }}</span></div><div class="activity-place-content"><h2>{{ item.name }}</h2><p class="activity-place-location">⌖ {{ item.location or item.get('facility_location', 'Valdivia') }}</p>
+      {% if category == 'courts' %}<p>{{ item.description }}</p><a class="button" href="{{ url_for('main.reserve', facility_id=item.id) }}">Ver horarios <span aria-hidden="true">↗</span></a>
+      {% elif category == 'gyms' %}<p>{{ item.description }}</p><p class="activity-place-detail"><strong>Horario:</strong> {{ item.hours }}</p><div class="activity-place-actions"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Información y planes ↗</a><a href="https://www.google.com/maps/search/?api=1&query={{ item.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
+      {% else %}<p>{{ item.description }}</p><p class="activity-place-detail">{{ item.kind }}</p><div class="activity-place-actions"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Información del lugar ↗</a><a href="https://www.google.com/maps/search/?api=1&query={{ item.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>{% endif %}
+    </div></article>{% endfor %}
+  </div>{% else %}<div class="activity-no-photos"><span aria-hidden="true">▧</span><h2>Aún no hay fotos verificadas para mostrar</h2><p>Estamos separando los lugares sin imagen para evitar mostrar fotos genéricas como si fueran del recinto.</p></div>{% endif %}
+  {% if pending_items %}<details class="activity-pending"><summary>Lugares pendientes de fotografía <span>{{ pending_items|length }}</span></summary><p>Estos lugares no aparecen en el catálogo principal hasta contar con una imagen propia confirmada. Puedes revisarlos y decidir cuáles conservar.</p><div class="pending-place-list">{% for item in pending_items %}<article><div><strong>{{ item.name }}</strong><span>{{ item.location or 'Valdivia' }}</span></div>{% if category != 'courts' %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>{% else %}<span class="pending-tag">Sin imagen</span>{% endif %}</article>{% endfor %}</div></details>{% endif %}
+</section>
+{% endblock %}

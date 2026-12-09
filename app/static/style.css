@@ -88,6 +88,8 @@
 .admin-empty-state p{margin:4px 0 0;color:#9eaca2;font-size:11px;line-height:1.5}
 .calendar-admin-title{padding:8px 12px;border:1px solid #37483b;border-radius:30px;background:#17231a;color:#c4f34a;font-size:12px}
 .facility-admin-thumb{flex:none;width:52px;height:42px;border:1px solid #394a3d;border-radius:8px;object-fit:cover;background:#17231c}
+.facility-image-review{margin:0 0 14px;padding:12px 14px;border:1px solid #5a4b32;border-radius:9px;background:#292317;color:#ead4a5;font-size:11px;line-height:1.6}
+.facility-photo-pending{padding:5px 8px;border:1px solid #594b33;border-radius:20px;background:#292317;color:#e4ca8c;font-size:9px;font-weight:800;white-space:nowrap}
 .booking-calendar{padding:12px;border:1px solid #35443a;border-radius:12px;background:#111915}
 .booking-calendar-day{border-radius:9px;transition:background .15s,border-color .15s,transform .15s}
 .booking-calendar-day:hover:not(.outside-month){transform:translateY(-1px)}

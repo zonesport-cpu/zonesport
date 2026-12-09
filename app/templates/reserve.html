@@ -3,7 +3,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='landing.css',v='20261203-1') }}">{% endblock %}
 {% block content %}
 <section class="booking-page" aria-labelledby="booking-title">
-  <a class="booking-back" href="{{ url_for('main.index') }}#instalaciones">← Volver a instalaciones</a>
+  <a class="booking-back" href="{{ url_for('main.courts') }}">← Volver a canchas</a>
   <div class="booking-title-row"><div><p class="eyebrow">{{ facility.sport }} · VALDIVIA</p><h1 id="booking-title">Reserva tu espacio.</h1><p class="booking-intro">{{ facility.name }}{% if facility.location %} · {{ facility.location }}{% endif %}</p></div><span class="booking-duration">Bloques de {{ facility.slot_minutes }} min</span></div>
 
   <form method="post" id="booking-form" data-availability-url="{{ availability_url }}" data-holidays-url="{{ holidays_url }}" data-facility-name="{{ facility.name }}" data-facility-sport="{{ facility.sport }}" data-facility-location="{{ facility.location or 'Valdivia, Región de Los Ríos' }}">

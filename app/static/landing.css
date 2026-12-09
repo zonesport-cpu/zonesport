@@ -190,6 +190,52 @@ main{max-width:1240px;padding:34px 28px 88px}
 @media(max-width:680px){.site-header nav{gap:8px}.site-header nav>a{font-size:10px}.activity-overview{margin-bottom:55px}.activity-cards,.directory-grid,.explore-grid{grid-template-columns:1fr}.activity-card,.activity-card:last-child{grid-column:auto;min-height:235px}.directory-section{margin-top:58px}.directory-heading{align-items:flex-start}.directory-stamp{margin-top:6px}.directory-content{padding:17px}.directory-content h3{font-size:18px}.directory-details>div{grid-template-columns:97px minmax(0,1fr)}.directory-art{min-height:130px}}
 @media(max-width:420px){.site-header nav{max-width:unset}.site-header nav>a{font-size:9px}.activity-overview-heading h2,.directory-heading h2{font-size:30px}.directory-stamp{display:none}.directory-actions{gap:12px}.directory-primary{font-size:9px}}
 
+/* Portada por actividades y catálogos separados */
+.home-activities{margin:0 0 72px}.home-activities .activity-overview-heading{max-width:680px;margin:0 0 22px}.home-motivation{margin-top:0}
+.activity-page{max-width:1200px;margin:0 auto;padding:5px 0 35px}
+.activity-tabs{position:sticky;top:86px;z-index:4;display:flex;gap:8px;width:max-content;max-width:100%;overflow-x:auto;margin:0 0 28px;padding:8px;border:1px solid #33443a;border-radius:12px;background:#101713ed;backdrop-filter:blur(14px);scrollbar-width:thin}
+.activity-tabs a{flex:none;padding:10px 16px;border:1px solid transparent;border-radius:8px;color:#c6d2c8;font-size:12px;font-weight:800;transition:background .16s,color .16s,border-color .16s}
+.activity-tabs a:hover,.activity-tabs a.is-active{border-color:#c4f34a66;background:#263319;color:#c4f34a}
+.activity-page-heading{margin:0 0 28px;padding:25px 0 23px;border-bottom:1px solid #ffffff14}
+.activity-page-heading h1{margin:10px 0;font:800 clamp(34px,5vw,52px)/1.04 Manrope,sans-serif;letter-spacing:-2px;color:#f5f7f2}
+.activity-page-heading>p:not(.section-kicker){max-width:670px;margin:0;color:#b8c5bc;font-size:15px;line-height:1.7}
+.activity-back-link{display:inline-flex;margin-top:16px;color:#c4f34a;font-size:12px;font-weight:700}
+.activity-catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.activity-place-card{overflow:hidden;border:1px solid #35443a;border-radius:14px;background:linear-gradient(150deg,#17221c,#111815);box-shadow:0 14px 36px #0003;transition:transform .18s,border-color .18s}
+.activity-place-card:hover{transform:translateY(-3px);border-color:#b8f20b77}
+.activity-place-photo{position:relative;height:185px;overflow:hidden;background:#18251c}
+.activity-place-photo:after{position:absolute;inset:35% 0 0;content:"";background:linear-gradient(0deg,#0d1511cc,transparent)}
+.activity-place-photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.activity-place-card:hover .activity-place-photo img{transform:scale(1.035)}
+.activity-place-photo>span{position:absolute;z-index:1;left:14px;bottom:12px;padding:6px 9px;border:1px solid #ffffff26;border-radius:30px;background:#0d1511d9;color:#c4f34a;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.activity-place-content{padding:18px}
+.activity-place-content h2{margin:0;color:#f1f5ee;font:700 18px/1.3 Manrope,sans-serif;letter-spacing:-.3px}
+.activity-place-content>p{color:#aebbb2;font-size:12px;line-height:1.65}
+.activity-place-location{color:#d4e0d4!important}
+.activity-place-content .button{min-height:40px;margin-top:7px;padding:10px 14px;font-size:12px}
+.activity-place-detail{padding-top:9px;border-top:1px solid #ffffff12}
+.activity-place-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.activity-place-actions a{color:#c4f34a;font-size:11px;font-weight:700}
+.activity-no-photos{margin:18px 0 25px;padding:28px;border:1px dashed #465543;border-radius:14px;background:#121a15;text-align:center}
+.activity-no-photos>span{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #485a3d;border-radius:12px;color:#c4f34a;font-size:20px}
+.activity-no-photos h2{margin:13px 0 7px;color:#eff4ec;font:700 19px Manrope,sans-serif}
+.activity-no-photos p{max-width:560px;margin:auto;color:#aebbb2;font-size:12px;line-height:1.65}
+.activity-pending{margin-top:24px;border:1px solid #344239;border-radius:12px;background:#121a15}
+.activity-pending summary{display:flex;align-items:center;gap:10px;padding:15px 17px;color:#e3eae2;font-size:12px;font-weight:800;cursor:pointer;list-style:none}
+.activity-pending summary::-webkit-details-marker{display:none}
+.activity-pending summary:after{margin-left:auto;content:'＋';color:#c4f34a;font-size:18px}
+.activity-pending[open] summary:after{content:'−'}
+.activity-pending summary span{padding:4px 8px;border-radius:20px;background:#28341e;color:#c4f34a;font-size:10px}
+.activity-pending>p{margin:0;padding:0 17px 13px;color:#aebbb2;font-size:11px;line-height:1.6}
+.pending-place-list{padding:0 12px 12px}
+.pending-place-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 6px;border-top:1px solid #ffffff12}
+.pending-place-list article>div{display:grid;gap:4px}
+.pending-place-list strong{color:#e8eee6;font-size:11px}
+.pending-place-list article span,.pending-place-list a{color:#aebbb2;font-size:10px}
+.pending-place-list a{color:#c4f34a;font-weight:700}
+.pending-tag{padding:5px 8px;border:1px solid #45513a;border-radius:20px;color:#c4f34a!important}
+@media(max-width:680px){.activity-tabs{top:70px;width:100%;gap:5px;margin-bottom:20px}.activity-tabs a{padding:9px 12px;font-size:11px}.activity-page-heading{padding-top:10px}.activity-catalog-grid{grid-template-columns:1fr;gap:13px}.activity-place-photo{height:200px}.home-activities{margin-bottom:55px}}
+
 /* Fotografía local de instalaciones y sección editorial deportiva */
 .hero-visual{background:#17231e}
 .hero-photo{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.88)}

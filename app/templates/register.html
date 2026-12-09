@@ -6,7 +6,7 @@
 {% block content %}
 <section class="auth-screen auth-register">
 <div class="auth-story auth-story-athlete"><img src="{{ url_for('static', filename='images/atleta-zonesport.jpg') }}" alt="Atleta entrenando en un gimnasio" fetchpriority="high"><div class="auth-story-shade"></div>
-<div class="auth-story-copy"><span class="auth-pill"><i></i> TU ESPACIO DEPORTIVO</span><h2>Comienza tu<br>experiencia<br>deportiva <em>hoy.</em></h2><div class="auth-story-rule"></div><p>Crea una cuenta gratis, encuentra instalaciones deportivas y reserva en segundos.</p><a class="auth-hero-link" href="{{ url_for('main.index') }}#instalaciones">Explorar instalaciones <span aria-hidden="true">↗</span></a></div></div>
+<div class="auth-story-copy"><span class="auth-pill"><i></i> TU ESPACIO DEPORTIVO</span><h2>Comienza tu<br>experiencia<br>deportiva <em>hoy.</em></h2><div class="auth-story-rule"></div><p>Crea una cuenta gratis, encuentra instalaciones deportivas y reserva en segundos.</p><a class="auth-hero-link" href="{{ url_for('main.courts') }}">Explorar canchas <span aria-hidden="true">↗</span></a></div></div>
 <div class="auth-panel-wrap"><a class="auth-top-link" href="{{ url_for('auth.login') }}">¿Ya tienes cuenta? <strong>Inicia sesión</strong></a>
 <div class="auth-card auth-card-register"><a class="auth-brand" href="{{ url_for('main.index') }}"><span class="auth-brand-mark">Z</span><span>Zone<strong>sport</strong></span></a>
 <p class="auth-eyebrow">ÚNETE A ZONESPORT</p><h1>Crear cuenta</h1><p class="auth-subtitle">Encuentra tu próximo lugar para jugar</p>
