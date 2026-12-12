@@ -34,25 +34,54 @@ def create_app():
     app.register_blueprint(auth)
     app.register_blueprint(main)
 
-    # MongoDB Atlas is the only application database. Indexes protect unique
-    # accounts and booking slots; the catalogue is seeded only on a new database.
-    initialize_database()
+    # Keep the web process alive during a temporary Atlas outage so that the
+    # health endpoint can report the dependency failure instead of restarting
+    # the service in a loop. Database-backed routes already handle unavailable
+    # storage and return a user-facing error.
+    try:
+        initialize_database()
+    except Exception as exc:
+        # Log only the exception class: driver messages may include connection
+        # details, so never write them to application logs.
+        app.logger.error(
+            "MongoDB initialization failed at startup (%s); /health will report unavailable.",
+            type(exc).__name__,
+        )
 
     @app.cli.command("bootstrap-admin")
     @click.argument("email")
     def bootstrap_admin(email):
         """Promote an existing account after verifying its current password."""
         email = email.strip().lower()
-        user = get_db().users.find_one({"email": email, "is_active": True})
+        try:
+            db = get_db()
+            user = db.users.find_one({"email": email, "is_active": True})
+        except Exception as exc:
+            raise click.ClickException(
+                f"No se pudo consultar MongoDB Atlas ({type(exc).__name__}). "
+                "Revisa MONGO_URI, el acceso de red de Atlas y vuelve a intentarlo."
+            ) from None
         if not user:
             raise click.ClickException("No existe una cuenta activa con ese correo. Regístrala primero.")
-        current_admin = get_db().users.find_one({"roles": "admin"}, {"id": 1})
+        try:
+            current_admin = db.users.find_one({"roles": "admin"}, {"id": 1})
+        except Exception as exc:
+            raise click.ClickException(
+                f"No se pudo verificar el administrador existente ({type(exc).__name__}). "
+                "Revisa la conexión a Atlas y vuelve a intentarlo."
+            ) from None
         if current_admin and current_admin["id"] != user["id"]:
             raise click.ClickException("Ya existe una cuenta administradora. Las demás cuentas deben seguir como clientes.")
         password = getpass("Contraseña actual de esa cuenta: ")
         if not check_password_hash(user["password_hash"], password):
             raise click.ClickException("La contraseña no coincide; no se hicieron cambios.")
-        get_db().users.update_one({"id": user["id"]}, {"$addToSet": {"roles": "admin"}})
+        try:
+            db.users.update_one({"id": user["id"]}, {"$addToSet": {"roles": "admin"}})
+        except Exception as exc:
+            raise click.ClickException(
+                f"No se pudo actualizar el rol en MongoDB Atlas ({type(exc).__name__}). "
+                "No se confirmó ningún cambio; revisa la conexión y vuelve a intentarlo."
+            ) from None
         click.echo("Cuenta administradora configurada. Cierra e inicia sesión para actualizar tu acceso.")
 
     @app.after_request
@@ -60,6 +89,20 @@ def create_app():
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; base-uri 'self'; object-src 'none'; "
+            "frame-ancestors 'none'; form-action 'self'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; "
+            "font-src 'self' data:; connect-src 'self'",
+        )
+        response.headers.setdefault(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
+        if app.config["SESSION_COOKIE_SECURE"]:
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
         return response
 
     @app.get("/health")

@@ -1,10 +1,13 @@
 import hashlib
+import json
 import os
 import secrets
 import smtplib
 import ssl
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from flask import Blueprint, current_app, flash, make_response, redirect, render_template, request, session, url_for
 from pymongo.errors import DuplicateKeyError
@@ -25,10 +28,43 @@ def _reset_token_hash(token):
 
 
 def _send_password_reset_email(recipient, reset_url):
+    api_key = os.getenv("RESEND_API_KEY", "").strip()
+    sender = os.getenv("MAIL_FROM", "").strip()
+    if api_key:
+        if not sender:
+            raise RuntimeError("Falta configurar MAIL_FROM para el proveedor de correo")
+        body = (
+            "Recibimos una solicitud para cambiar la contraseña de tu cuenta Zonesport.\n\n"
+            f"Abre este enlace dentro de los próximos 30 minutos:\n{reset_url}\n\n"
+            "El enlace se puede usar una sola vez. Si no solicitaste este cambio, ignora este mensaje."
+        )
+        payload = json.dumps({
+            "from": sender,
+            "to": [recipient],
+            "subject": "Restablece tu contraseña de Zonesport",
+            "text": body,
+        }).encode("utf-8")
+        api_request = Request(
+            "https://api.resend.com/emails",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(api_request, timeout=15) as response:
+                if response.status < 200 or response.status >= 300:
+                    raise RuntimeError("El proveedor rechazó el envío del correo")
+        except (HTTPError, URLError, TimeoutError) as exc:
+            raise RuntimeError("No se pudo enviar el correo mediante la API HTTPS") from exc
+        return
+
     host = os.getenv("MAIL_HOST", "").strip()
     username = os.getenv("MAIL_USERNAME", "").strip()
     password = os.getenv("MAIL_PASSWORD", "")
-    sender = os.getenv("MAIL_FROM", "").strip() or username
+    sender = sender or username
     if not host or not sender or os.getenv("MAIL_USE_TLS", "true").lower() != "true":
         raise RuntimeError("SMTP seguro no está configurado")
 

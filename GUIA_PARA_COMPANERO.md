@@ -1,12 +1,16 @@
 # Guía para abrir Zonesport en otro computador
 
+## Acceder al sitio público
+
+Zonesport está publicado en [https://zonesport-5fku.onrender.com/](https://zonesport-5fku.onrender.com/). Se puede abrir desde cualquier computador o celular conectado a internet; no necesita VPN ni que el computador de Nelson esté encendido. En el plan gratuito de Render, la primera visita después de un periodo sin uso puede mostrar una espera mientras el servicio despierta.
+
 ## Qué incluye
 
 Este paquete trae el código actual, las plantillas, estilos, imágenes, dependencias y archivos de configuración de ejemplo. No incluye el entorno virtual, `.env`, credenciales ni copias de bases de datos.
 
 ## 1. Abrir el proyecto
 
-1. Extrae `Zonesport_para_compartir.zip`.
+1. Extrae el ZIP recibido. La carpeta extraída contiene el proyecto `Zonesport` y su documentación.
 2. Abre Visual Studio Code y selecciona **Archivo > Abrir carpeta**.
 3. Elige la carpeta `Zonesport` extraída.
 4. Abre **Terminal > Nueva terminal**. Debes estar en la carpeta donde aparecen `run.py` y `requirements.txt`.
@@ -45,6 +49,8 @@ La terminal mostrará `(.venv)` al comienzo cuando el entorno esté activo.
 4. Para uso local, deja `COOKIE_SECURE=false`.
 5. El propietario de Atlas debe autorizar al compañero y su IP. Lo recomendable es crear un usuario de base de datos con acceso solo a `zonesport`.
 
+La recuperación de contraseña por correo también requiere un proveedor de envío. En Render configura `RESEND_API_KEY` y `MAIL_FROM` en las variables privadas del servicio; `MAIL_FROM` debe ser un remitente verificado en Resend. Para pruebas locales se puede configurar SMTP en `.env`. No agregues claves de correo al ZIP ni al repositorio.
+
 **No compartas `.env`, URI ni contraseñas dentro del ZIP, GitHub, correo o chat.** Si el propietario comparte acceso a Atlas, que lo haga mediante las invitaciones y permisos de Atlas.
 
 ## 4. Iniciar la página y entrar a una cuenta
@@ -67,13 +73,13 @@ Las cuentas que usan la misma base Atlas comparten sus datos de Zonesport. Evite
 
 Para detener el servidor, vuelve a la terminal y pulsa `Ctrl+C`.
 
-## Importante: entrar desde otra red
+## Importante: ejecutar el código desde otra red
 
-`127.0.0.1` solo abre la página en el computador que ejecuta el servidor. Para que el compañero entre desde su casa o con datos móviles, Zonesport debe publicarse en un hosting y tener una URL pública HTTPS. Este ZIP no publica el sitio.
+`127.0.0.1` solo abre la copia local en el computador que ejecuta el servidor. Para revisar el sitio desde otra casa o con datos móviles, usa la URL pública de Render indicada arriba. El ZIP no publica otra copia del sitio. Si el compañero ejecuta el código localmente, necesita autorización propia de MongoDB Atlas, una URI en su `.env` y que su IP esté permitida en Atlas; no debe incluir credenciales en el ZIP.
 
 ## Estado de las bases de datos
 
-El código incluido actualmente usa MongoDB Atlas para la aplicación. Las tablas de MySQL `zonesport` fueron inspeccionadas, pero la integración híbrida propuesta —MySQL para cuentas y roles, MongoDB para instalaciones y reservas— aún debe desarrollarse. No eliminen tablas ni colecciones hasta completar y verificar esa migración.
+Zonesport usa MongoDB Atlas para cuentas, roles, instalaciones y reservas. MySQL no forma parte de la aplicación actual. No es necesario instalar MySQL Workbench para ejecutar este proyecto.
 
 ## Solución de problemas
 

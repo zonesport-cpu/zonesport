@@ -3,7 +3,7 @@
 {% elif category == 'gyms' %}{% set page_title = 'Gimnasios' %}{% set page_intro = 'Conoce opciones para entrenar fuerza, pesas y acondicionamiento en Valdivia.' %}{% set page_kicker = 'FUERZA · PESAS · FITNESS' %}
 {% else %}{% set page_title = 'Deporte al aire libre' %}{% set page_intro = 'Encuentra parques, senderos y espacios urbanos para salir a caminar y moverte.' %}{% set page_kicker = 'PARQUES · SENDEROS · PASEOS' %}{% endif %}
 {% block title %}{{ page_title }} · Zonesport{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261208-3') }}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='landing.css', v='20261209-1') }}">{% endblock %}
 {% block content %}
 <section class="activity-page" aria-labelledby="activity-title">
   <nav class="activity-tabs" aria-label="Categorías de actividad"><a class="{{ 'is-active' if category == 'courts' else '' }}" href="{{ url_for('main.courts') }}">Canchas</a><a class="{{ 'is-active' if category == 'gyms' else '' }}" href="{{ url_for('main.gyms_catalog') }}">Gimnasios</a><a class="{{ 'is-active' if category == 'outdoors' else '' }}" href="{{ url_for('main.outdoors_catalog') }}">Aire libre</a></nav>
@@ -14,7 +14,6 @@
       {% elif category == 'gyms' %}<p>{{ item.description }}</p><p class="activity-place-detail"><strong>Horario:</strong> {{ item.hours }}</p>{% if item.contact %}<p class="activity-place-detail"><strong>Contacto municipal:</strong> <a href="tel:+56632247729">{{ item.contact }}</a></p>{% endif %}<div class="activity-place-actions"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.url_label or 'Página oficial ↗' }}</a><a href="https://www.google.com/maps/search/?api=1&query={{ item.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
       {% else %}<p>{{ item.description }}</p><p class="activity-place-detail">{{ item.kind }}</p><div class="activity-place-actions"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Información del lugar ↗</a><a href="https://www.google.com/maps/search/?api=1&query={{ item.map|urlencode }}" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>{% endif %}
     </div></article>{% endfor %}
-  </div>{% else %}<div class="activity-no-photos"><span aria-hidden="true">▧</span><h2>Aún no hay fotos verificadas para mostrar</h2><p>Estamos separando los lugares sin imagen para evitar mostrar fotos genéricas como si fueran del recinto.</p></div>{% endif %}
-  {% if pending_items %}<details class="activity-pending"><summary>Lugares pendientes de fotografía <span>{{ pending_items|length }}</span></summary><p>Estos lugares no aparecen en el catálogo principal hasta contar con una imagen propia confirmada. Puedes revisarlos y decidir cuáles conservar.</p><div class="pending-place-list">{% for item in pending_items %}<article><div><strong>{{ item.name }}</strong><span>{{ item.location or 'Valdivia' }}</span></div>{% if category != 'courts' %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>{% else %}<span class="pending-tag">Sin imagen</span>{% endif %}</article>{% endfor %}</div></details>{% endif %}
+  </div>{% else %}<div class="activity-no-photos"><span aria-hidden="true">⌖</span><h2>Estamos preparando nuevas opciones</h2><p>Pronto encontrarás más lugares para entrenar y disfrutar el deporte en Valdivia.</p></div>{% endif %}
 </section>
 {% endblock %}

@@ -76,10 +76,8 @@ def ensure_indexes():
 
 
 def seed_initial_facilities():
-    """Create the first Valdivia catalogue only when the collection is empty."""
+    """Insert missing default Valdivia facilities without changing existing ones."""
     db = get_db()
-    if db.facilities.estimated_document_count():
-        return 0
     rows = [
         ("Coliseo Municipal Antonio Azurmendy", "Multideporte", "Instalación deportiva para actividades multideportivas en Valdivia.", "Av. Pedro Montt, esquina Errázuriz, Valdivia"),
         ("Estadio Parque Municipal", "Fútbol y atletismo", "Espacio deportivo para fútbol y atletismo en Valdivia.", "Valdivia, Región de Los Ríos"),
@@ -95,7 +93,10 @@ def seed_initial_facilities():
     ]
     inserted = 0
     for name, sport, description, location in rows:
-        facility = {"id": next_id("facilities"), "name": name, "name_key": name.casefold(),
+        name_key = name.casefold()
+        if db.facilities.find_one({"name_key": name_key}, {"_id": 1}):
+            continue
+        facility = {"id": next_id("facilities"), "name": name, "name_key": name_key,
             "sport": sport, "description": description, "location": location, "image_url": None,
             "opens_at": "10:00", "closes_at": "22:00", "slot_minutes": 60,
             "is_active": True, "created_at": datetime.now(timezone.utc).replace(tzinfo=None)}

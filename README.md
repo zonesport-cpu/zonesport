@@ -33,7 +33,8 @@ Zonesport es una aplicación web para descubrir espacios deportivos de Valdivia,
 - Índices únicos para correo, usuario, instalaciones, identificadores y bloques horarios.
 - Las reservas se crean mediante una transacción de MongoDB Atlas y bloqueos únicos por cada intervalo de 15 minutos, para evitar dobles reservas concurrentes.
 - Tokens de recuperación guardados como hash; nunca se guarda el enlace en claro.
-- URI, clave de sesión y credenciales SMTP se mantienen en `.env` local o en variables privadas del hosting. No se sube `.env` al repositorio.
+- Cabeceras HTTP con CSP, protección contra MIME sniffing y framing, política de referencias y permisos de navegador; HSTS se activa cuando `COOKIE_SECURE=true`.
+- URI, clave de sesión y credenciales del proveedor de correo se mantienen en `.env` local o en variables privadas del hosting. No se sube `.env` al repositorio.
 - La auditoría de acciones se almacena en `audit_events` y su fallo no revierte una acción ya confirmada.
 
 El limitador usa memoria local por defecto. Para publicar varias instancias, configura un Redis compartido mediante `RATELIMIT_STORAGE_URI`.
@@ -42,9 +43,9 @@ El limitador usa memoria local por defecto. Para publicar varias instancias, con
 
 1. Instala Python 3.11 o posterior y crea/activa un entorno virtual.
 2. Instala dependencias: `pip install -r requirements.txt`.
-3. Copia `.env.example` como `.env` y configura `MONGO_URI`, `MONGO_DB` y una `SECRET_KEY` privada de al menos 32 caracteres.
+3. Copia `.env.example` como `.env`, configura `MONGO_URI` y `MONGO_DB`, y genera una `SECRET_KEY` privada con el comando indicado en el archivo de ejemplo.
 4. En MongoDB Atlas, crea un usuario de base de datos con permisos de lectura y escritura solo en `zonesport`, y agrega la IP de salida del equipo a la lista de acceso.
-5. Inicializa índices y el catálogo inicial con `python init_db.py`. El catálogo se carga solo si no hay instalaciones; el script no borra colecciones ni cuentas.
+5. Inicializa índices y el catálogo inicial con `python init_db.py`. Se agregan las instalaciones predeterminadas que falten; las instalaciones existentes, sus horarios y sus reservas no se sobrescriben ni eliminan.
 6. Inicia la aplicación local con `python run.py` y abre `http://127.0.0.1:5000`.
 7. Registra una cuenta. Para convertirla en administradora, desde esta carpeta ejecuta `python -m flask --app run.py bootstrap-admin TU_CORREO`. El comando pedirá la contraseña actual de esa cuenta antes de asignarle el rol.
 
@@ -54,9 +55,9 @@ La aplicación utiliza exclusivamente Atlas para guardar sus datos. `127.0.0.1` 
 
 El proyecto incluye `render.yaml` para preparar un despliegue inicial gratuito en Render. Conecta el repositorio desde el panel de Render y crea el servicio como Blueprint. Añade `MONGO_URI` usando el URI privado de Atlas. Render generará `SECRET_KEY` y proporcionará una URL HTTPS pública; para un dominio personalizado configura `PUBLIC_BASE_URL`.
 
-La recuperación de contraseña requiere un proveedor de correo configurado. El plan gratuito de Render bloquea SMTP; habrá que elegir un proveedor de correo compatible con HTTPS o usar un hosting que permita SMTP antes de ofrecer recuperación por correo en producción. No expongas Atlas a `0.0.0.0/0` como solución permanente y no publiques claves en el código. Para Atlas, permite las IP de salida que Render muestra para la región elegida.
+La recuperación de contraseña admite el envío por la API HTTPS de Resend y, como alternativa local, SMTP. Render Free bloquea el tráfico SMTP saliente en los puertos 25, 465 y 587, por lo que en Render configura `RESEND_API_KEY` y `MAIL_FROM` (remitente autorizado/verificado por el proveedor) en **Environment**. Para desarrollo local puedes dejar `RESEND_API_KEY` vacío y configurar SMTP. La clave de API nunca se escribe en el repositorio. No expongas Atlas a `0.0.0.0/0` como solución permanente y no publiques claves en el código. Para Atlas, permite las IP de salida que Render muestra para la región elegida.
 
-El plan gratuito de Render puede suspender la aplicación cuando queda inactiva, por lo que la primera visita después de una pausa puede tardar en cargar. El proyecto aún no está publicado hasta conectar el repositorio y completar las variables privadas del servicio.
+La aplicación está publicada en [zonesport-5fku.onrender.com](https://zonesport-5fku.onrender.com). En el plan gratuito de Render el servicio puede suspenderse cuando queda inactivo, por lo que la primera visita después de una pausa puede tardar en cargar. La aplicación utiliza MongoDB Atlas como única base de datos; no requiere MySQL.
 
 El servidor integrado de `python run.py` es solo para desarrollo. En hosting utiliza un servicio WSGI como Waitress (`python wsgi.py`) o el comando indicado por el proveedor.
 
