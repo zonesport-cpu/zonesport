@@ -416,11 +416,14 @@ def admin_dashboard():
         if not today.year <= year <= today.year + 2 or not 1 <= month <= 12 or (selected_day and not today <= selected_day <= date(today.year + 2, 12, 31)):
             raise ValueError
         facility_filter = int(request.args["facility_id"]) if request.args.get("facility_id") else None
+        if facility_filter is not None and facility_filter < 1:
+            raise ValueError
         status_filter = request.args.get("status", "")
         if status_filter not in ("", "confirmed", "cancelled"):
             raise ValueError
     except (ValueError, TypeError):
-        abort(400)
+        flash("Los filtros del panel estaban vencidos o no eran válidos. Se restablecieron al periodo actual.", "error")
+        return redirect(url_for("main.admin_dashboard"))
     search, user_search = request.args.get("q", "").strip()[:100], request.args.get("user_q", "").strip()[:100]
     month_start = date(year, month, 1)
     month_end = date(year + (month == 12), 1 if month == 12 else month + 1, 1)

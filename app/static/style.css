@@ -23,6 +23,40 @@
 
 .weekly-hours{min-width:0;margin:4px 0 0;padding:12px;border:1px solid #35443a;border-radius:8px}.weekly-hours legend{padding:0 6px;color:#b7c3b9;font-size:10px}.weekly-hours{display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));gap:8px}.weekly-hours>div{display:grid;gap:5px}.weekly-hours strong{color:#dce6db;font-size:10px}.weekly-hours input{min-width:0!important;padding:6px!important;font-size:10px!important}.reservation-admin-actions{min-width:180px}.reservation-admin-actions summary{color:var(--lime);cursor:pointer;font-weight:700}.reservation-admin-actions .admin-inline-form{align-items:stretch;flex-direction:column;min-width:230px;padding:10px;border:1px solid #35443a;border-radius:8px;background:#121a16}.reservation-admin-actions .admin-inline-form input{padding:8px;border:1px solid #3a4a3f;border-radius:6px;background:#0e1512;color:var(--ink)}.reservation-admin-actions>form:last-child{margin-top:8px}.admin-section .section-head{gap:14px;flex-wrap:wrap}.admin-section .admin-card small{color:#9eaca2;white-space:nowrap}@media(max-width:900px){.weekly-hours{grid-template-columns:repeat(4,minmax(90px,1fr))}}@media(max-width:620px){.weekly-hours{grid-template-columns:repeat(2,minmax(100px,1fr))}.reservation-admin-actions .admin-inline-form{min-width:200px}}
 
+/* Reservation management: clearer hierarchy, spacing, empty and filtered states. */
+#reservas{padding:26px}
+.reservation-section-head{margin-bottom:20px!important}
+.reservation-section-head h2{font-size:27px!important}
+.admin-section-subtitle{display:flex;align-items:center;gap:7px;margin:7px 0 0;color:#aebaab;font-size:13px}
+.admin-section-subtitle span{color:#68756b}
+.reservation-export{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;font-size:13px}
+.reservation-export>span{font-size:17px;line-height:1}
+.reservation-filter-card{padding:18px 19px 19px;border:1px solid #344239;border-radius:13px;background:linear-gradient(145deg,#17221b,#121a16)}
+.reservation-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+.reservation-filter-heading>div{display:grid;gap:4px}
+.reservation-filter-heading strong{font:700 15px Manrope,sans-serif;color:#f2f5ef}
+.reservation-filter-heading span{color:#aebaab;font-size:12px;line-height:1.5}
+.clear-filters{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.reservation-filters{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(190px,1.35fr) minmax(150px,1fr) minmax(200px,1.5fr) auto;align-items:end;gap:12px}
+.reservation-filters label{gap:7px;color:#c2cdc3;font-size:12px}
+.reservation-filters input,.reservation-filters select{min-height:45px;padding:10px 12px;font-size:13px}
+.reservation-filters .button{min-height:45px;padding:11px 16px;white-space:nowrap;font-size:13px}
+.reservation-filters .button span{font-size:17px}
+.reservation-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 2px 10px}
+.reservation-results-heading h3{margin:0;color:#eaf0e9;font:700 15px Manrope,sans-serif}
+.reservation-results-heading>span{color:#aebaab;font-size:12px}
+.reservation-table-wrap{border-radius:12px}
+.reservation-table-wrap .admin-table th{padding:14px 15px;font-size:11px}
+.reservation-table-wrap .admin-table td{padding:14px 15px;font-size:13px}
+.reservation-empty-cell{white-space:normal!important}
+.reservation-empty-state{display:grid;justify-items:center;gap:8px;padding:28px 12px;text-align:center}
+.reservation-empty-state>span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #42523d;border-radius:50%;background:#1a2719;color:var(--lime);font-size:23px}
+.reservation-empty-state strong{color:#e9efe7;font-size:14px}
+.reservation-empty-state small{max-width:480px;color:#aebaab;font-size:12px;line-height:1.6}
+.reservation-empty-state .clear-filters{margin-top:3px}
+@media(max-width:960px){.reservation-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.reservation-filters .filter-search{grid-column:1/-1}.reservation-filters .button{justify-self:start}}
+@media(max-width:620px){#reservas{padding:17px}.reservation-filter-card{padding:15px}.reservation-filter-heading{align-items:flex-start;flex-direction:column}.reservation-filters{grid-template-columns:1fr;gap:11px}.reservation-filters .filter-search{grid-column:auto}.reservation-filters .button{width:100%;justify-content:center}.reservation-export{width:100%;justify-content:center}.reservation-results-heading{align-items:flex-start;flex-direction:column;gap:5px}.reservation-table-wrap .admin-table{min-width:700px}}
+
 .admin-quick-nav{position:sticky;top:8px;z-index:8;display:flex;align-items:center;gap:8px;overflow-x:auto;margin:0 0 22px;padding:10px;border:1px solid #35443a;border-radius:12px;background:#101713ed;backdrop-filter:blur(14px);scrollbar-width:thin}.admin-quick-nav a{flex:0 0 auto;padding:9px 13px;border:1px solid #334239;border-radius:8px;color:#cbd7cc;font-size:12px;font-weight:700;text-decoration:none;transition:background .18s,border-color .18s,color .18s}.admin-quick-nav a:hover,.admin-quick-nav a:focus-visible{border-color:var(--lime);background:#24310d;color:var(--lime);outline:none}.admin-section{scroll-margin-top:85px}.admin-quick-nav{scroll-behavior:smooth}@media(max-width:620px){.admin-quick-nav{top:4px;gap:6px;margin-bottom:16px;padding:7px}.admin-quick-nav a{padding:8px 10px;font-size:11px}}
 
 .admin-quick-nav{top:76px;z-index:6}.admin-section{scroll-margin-top:155px}@media(max-width:700px){.admin-quick-nav{top:68px}}

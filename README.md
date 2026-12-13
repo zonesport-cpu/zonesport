@@ -1,5 +1,12 @@
 # Zonesport
 
+## Material de cierre de evaluaciones
+
+- [Plan de cierre de rúbricas E1–E4](Zonesport_Plan_Cierre_Rubricas_E1-E4.md)
+- [Guion del pitch de Evaluación 4](PITCH_ZONESPORT_EVALUACION4.md)
+- [Registro E2E de producción del 13-12-2026](E2E_PRODUCCION_2026-12-13.md)
+- [Lista de evidencias fotográficas y seguimiento del HTTP 400](EVIDENCIAS_FOTOGRAFICAS_Y_400.md)
+
 Zonesport es una aplicación web para descubrir espacios deportivos de Valdivia, consultar horarios y reservar o cancelar bloques. Usa Flask y MongoDB Atlas como única base de datos de la aplicación.
 
 ## Tecnologías

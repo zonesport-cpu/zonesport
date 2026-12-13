@@ -5,8 +5,8 @@ import click
 from flask import Flask, jsonify, render_template
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFError
-from werkzeug.security import check_password_hash
-from .mongo_db import get_db, initialize_database, ping_mongo
+from werkzeug.security import check_password_hash, generate_password_hash
+from .mongo_db import get_db, initialize_database, ping_mongo, log_event
 from .auth import auth
 from .views import main
 from .extensions import csrf, limiter
@@ -84,6 +84,67 @@ def create_app():
             ) from None
         click.echo("Cuenta administradora configurada. Cierra e inicia sesión para actualizar tu acceso.")
 
+    @app.cli.command("reset-admin-password")
+    @click.argument("email")
+    def reset_admin_password(email):
+        """Reset the password of an existing active administrator from the local CLI."""
+        email = email.strip().lower()
+        try:
+            db = get_db()
+            user = db.users.find_one(
+                {"email": email, "is_active": True, "roles": "admin"},
+                {"id": 1, "email": 1},
+            )
+        except Exception as exc:
+            raise click.ClickException(
+                f"No se pudo consultar MongoDB Atlas ({type(exc).__name__}). "
+                "Revisa MONGO_URI, el acceso de red de Atlas y vuelve a intentarlo."
+            ) from None
+        if not user:
+            raise click.ClickException(
+                "No existe una cuenta activa con rol administrador para ese correo. "
+                "No se hicieron cambios."
+            )
+
+        password = click.prompt(
+            "Nueva contraseña (mínimo 10 caracteres)",
+            hide_input=True,
+            confirmation_prompt=True,
+        )
+        if len(password) < 10:
+            raise click.ClickException(
+                "La contraseña debe tener al menos 10 caracteres; no se hicieron cambios."
+            )
+
+        try:
+            result = db.users.update_one(
+                {"id": user["id"], "email": email, "is_active": True, "roles": "admin"},
+                {"$set": {"password_hash": generate_password_hash(password)}},
+            )
+        except Exception as exc:
+            raise click.ClickException(
+                f"No se pudo restablecer la contraseña en MongoDB Atlas ({type(exc).__name__}). "
+                "Revisa la conexión y vuelve a intentarlo."
+            ) from None
+        if result.matched_count != 1:
+            raise click.ClickException(
+                "La cuenta cambió durante la operación; no se confirmó el restablecimiento."
+            )
+        try:
+            db.password_reset_tokens.delete_many({"user_id": user["id"]})
+        except Exception:
+            click.echo(
+                "Advertencia: la contraseña se cambió, pero no se pudieron limpiar los enlaces "
+                "pendientes de recuperación.",
+                err=True,
+            )
+        log_event(
+            "admin.password.reset.cli",
+            actor_id=user["id"],
+            details={"method": "local_flask_cli"},
+        )
+        click.echo("Contraseña del administrador actualizada. Inicia sesión con la nueva contraseña.")
+
     @app.after_request
     def add_security_headers(response):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -119,6 +180,14 @@ def create_app():
     @app.errorhandler(403)
     def forbidden(_):
         return render_template("message.html", title="Acceso restringido", message="Tu cuenta no tiene permiso para ver esta página."), 403
+
+    @app.errorhandler(400)
+    def bad_request(_):
+        return render_template(
+            "message.html",
+            title="No pudimos procesar la solicitud",
+            message="La dirección o los datos enviados no son válidos. Recarga la página; si el problema continúa, cierra sesión e inicia nuevamente.",
+        ), 400
 
     @app.errorhandler(500)
     def server_error(_):
