@@ -7,7 +7,7 @@
 
 ## Datos sintéticos
 
-- Usuario: `QA_Zonesport_20261213`
+- Usuario: cuenta sintética [identificador omitido]
 - Correo de prueba: [redactado]
 - Instalación: Cancha Techada de Tenis
 - Fecha/hora: 14-12-2026, 10:00–11:00
