@@ -8,10 +8,10 @@
 ## Datos sintéticos
 
 - Usuario: `QA_Zonesport_20261213`
-- Correo de prueba: `qa.zonesport.20261213.2291@example.com`
+- Correo de prueba: [redactado]
 - Instalación: Cancha Techada de Tenis
 - Fecha/hora: 14-12-2026, 10:00–11:00
-- Código visible de comprobante: `ZS-000001`
+- Código visible de comprobante: [redactado]
 
 No se incluye la contraseña. La cuenta de prueba quedó creada y activa; la reserva fue cancelada al finalizar. No se modificaron reservas de otros usuarios.
 
